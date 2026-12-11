@@ -184,6 +184,8 @@ export function HomeScene({ className }: { className?: string }) {
           <path d={`M${x + 29} ${y} V${y + 52} M${x} ${y + 26} H${x + 58}`} stroke={NAVY} strokeWidth={3} />
         </g>
       ))}
+      {/* marching energy: panels to battery */}
+      <path className="beam" d="M322 192 C 400 192 462 236 470 296" stroke={VOLT} strokeWidth={6} strokeDasharray="4 14" strokeLinecap="round" fill="none" />
       {/* battery buddy beside house */}
       <g className="bob" style={{ animationDelay: ".4s" }}>
         <rect x={438} y={306} width={64} height={112} rx={16} fill={BRIGHT} stroke={NAVY} strokeWidth={3.5} />
@@ -193,10 +195,13 @@ export function HomeScene({ className }: { className?: string }) {
         <Face x={470} y={340} s={0.7} />
         <rect x={458} y={298} width={24} height={10} rx={4} fill={ROYAL} stroke={NAVY} strokeWidth={2.8} />
       </g>
+      {/* marching energy: battery to the charger */}
+      <path className="beam" d="M470 420 C 470 444 450 448 424 448 L 178 448 C 156 448 149 430 149 392" stroke={VOLT} strokeWidth={6} strokeDasharray="4 14" strokeLinecap="round" fill="none" />
       {/* charger on the wall */}
       <rect x={132} y={340} width={34} height={50} rx={10} fill={ROYAL} stroke={NAVY} strokeWidth={3} />
       <circle cx={149} cy={358} r={7} fill={VOLT} stroke={NAVY} strokeWidth={2.4} />
-      <path className="beam" d="M149 390 C 146 414 120 404 112 380" stroke={NAVY} strokeWidth={5} fill="none" strokeLinecap="round" />
+      <path d="M149 390 C 146 414 120 404 112 380" stroke={NAVY} strokeWidth={5} fill="none" strokeLinecap="round" />
+      <path className="beam" d="M149 390 C 146 414 120 404 112 380" stroke={VOLT} strokeWidth={2.4} strokeDasharray="4 14" fill="none" strokeLinecap="round" />
       {/* Wavelength electric van, plugged in */}
       <g transform="translate(6 330) scale(0.72)">
         <defs>

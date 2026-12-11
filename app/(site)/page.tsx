@@ -1,15 +1,21 @@
 import Link from "next/link";
-import { getFaqs, getPosts, getProjects, getReviews, getServices, getSettings, getVideos } from "@/lib/data";
+import { getFaqs, getPosts, getProducts, getProjects, getReviews, getServices, getSettings, getVideos } from "@/lib/data";
+import { HeroWaves } from "@/components/home/HeroWaves";
+import { VideoRail } from "@/components/home/VideoRail";
+import { HowTrack } from "@/components/home/HowTrack";
+import { BigReviews } from "@/components/home/BigReviews";
 import { PostcodeStart } from "@/components/PostcodeStart";
-import { CtaBand, Faqs, ProjectCard, ReelCard, Reviews } from "@/components/Blocks";
+import { CtaBand, Faqs, ProjectCard } from "@/components/Blocks";
 import { BatteryBuddy, BoltMascot, CHARACTER_FOR, ChargerBuddy, HomeScene, SunPanel } from "@/components/Characters";
 import { Curve } from "@/components/Curve";
 import { StickyBar } from "@/components/StickyBar";
 
 export default async function Home() {
-  const [settings, services, videos, projects, reviews, posts, faqs] = await Promise.all([
-    getSettings(), getServices(), getVideos(), getProjects(), getReviews(), getPosts(), getFaqs(),
+  const [settings, services, videos, projects, reviews, posts, faqs, products] = await Promise.all([
+    getSettings(), getServices(), getVideos(), getProjects(), getReviews(), getPosts(), getFaqs(), getProducts(),
   ]);
+  const brands = Array.from(new Set([...products.filter((p) => p.category !== "mounting").map((p) => p.brand).filter(Boolean), "SolarEdge", "Tesla", "Sigenergy", "Hypervolt", "Ohme", "myenergi"]));
+  const marquee = [...brands, ...(settings.accreditations as string[]).map((a) => (a === "Fully insured" ? a : `${a} certified`))];
   const h = settings.home;
   const [before, after] = h.title.includes(h.highlight) ? [h.title.replace(h.highlight, ""), h.highlight] : [h.title, ""];
 
@@ -34,6 +40,7 @@ export default async function Home() {
       <StickyBar rating={settings.google_rating} />
 
       <section className="hero2 has-curve">
+        <HeroWaves />
         <span className="blob" style={{ width: 620, height: 620, right: -120, top: -160 }} />
         <div className="wrap hero2-grid">
           <div>
@@ -54,6 +61,12 @@ export default async function Home() {
         </div>
         <Curve />
       </section>
+
+      <div className="marq" aria-label={`Brands and accreditations: ${marquee.join(", ")}`}>
+        <div aria-hidden="true">
+          {[...marquee, ...marquee].map((b, i) => <span key={i}>{b}</span>)}
+        </div>
+      </div>
 
       <section className="band">
         <div className="wrap">
@@ -83,16 +96,16 @@ export default async function Home() {
             </div>
             <Link href="/find" className="btn btn-royal">Find my energy tech</Link>
           </div>
-          <div className="grid g5">
-            {services.map((s) => {
-              const Art = CHARACTER_FOR[s.icon] ?? SunPanel;
+          <div className="bento">
+            {services.map((sv, i) => {
+              const Art = CHARACTER_FOR[sv.icon] ?? SunPanel;
               return (
-                <Link key={s.slug} href={`/${s.slug}`} className={`tech2 ${s.featured ? "feature" : ""}`}>
-                  <div className="art"><Art size={170} /></div>
-                  {s.featured && <span className="pill">Our speciality</span>}
-                  <h3>{s.name}</h3>
-                  <p style={{ fontSize: 15 }}>{s.tagline}</p>
-                  <span className="go">Explore →</span>
+                <Link key={sv.slug} href={`/${sv.slug}`} className={`tile t${Math.min(i + 1, 5)} tilt rv`}>
+                  {sv.featured && <span className="tag">Our speciality</span>}
+                  <div className="ic"><Art size={i === 0 ? 320 : 170} /></div>
+                  <h3>{sv.name}</h3>
+                  {sv.tagline && !(sv.featured && /speciality/i.test(sv.tagline)) && <p>{sv.tagline}</p>}
+                  <span className="go">Explore <i>→</i></span>
                 </Link>
               );
             })}
@@ -126,49 +139,11 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="band white">
-        <div className="wrap">
-          <div style={{ maxWidth: 720 }}>
-            <span className="eyebrow">How it works</span>
-            <h2 style={{ marginTop: 12 }}>From first click to switch-on, in five easy steps.</h2>
-          </div>
-          <div className="steps2">
-            <svg className="wave" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M0 30 C 100 0 150 60 250 30 S 400 0 500 30 S 650 60 750 30 S 900 0 1000 30" fill="none" stroke="var(--bright)" strokeWidth="4" strokeDasharray="2 12" strokeLinecap="round" />
-            </svg>
-            {[
-              ["Tell us about your home", "Two minutes with our finder: postcode, home and what you're interested in."],
-              ["Free survey", "One of our engineers visits, checks the roof and talks it all through."],
-              ["Itemised quote", "Every part listed, with your projected savings in plain English."],
-              ["Installation", "Fitted by our own team, usually in one to two days."],
-              ["Switch-on and aftercare", "We register your system and stay on hand afterwards."],
-            ].map(([t, d], n) => (
-              <div key={t} className="step2">
-                <span className="num">{n + 1}</span>
-                <h3>{t}</h3>
-                <p>{d}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <HowTrack />
 
-      {videos.length > 0 && (
-        <section className="band">
-          <div className="wrap">
-            <div className="section-head">
-              <div style={{ display: "grid", gap: 12 }}>
-                <span className="eyebrow">Watch us work</span>
-                <h2>Straight answers from our engineers.</h2>
-              </div>
-              {settings.social.instagram && <a className="btn btn-outline btn-sm" href={settings.social.instagram}>More on Instagram →</a>}
-            </div>
-            <div className="grid g4">{videos.slice(0, 4).map((v, i) => <ReelCard key={v.id ?? i} v={v} idx={i} />)}</div>
-          </div>
-        </section>
-      )}
+      <VideoRail videos={videos} instagram={settings.social.instagram || undefined} />
 
-      <Reviews reviews={reviews} rating={settings.google_rating} />
+      <BigReviews reviews={reviews} rating={settings.google_rating} />
 
       {projects.length > 0 && (
         <section className="band">
