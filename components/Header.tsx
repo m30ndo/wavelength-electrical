@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { LogoMark } from "./Logo";
 import { Icon } from "./Icon";
+import { CHARACTER_FOR, SunPanel } from "./Characters";
 
 type NavItem = { href: string; label: string; icon?: string };
 
@@ -20,7 +21,14 @@ export function Header({ phone, rating, nav }: { phone: string; rating: { label:
     return () => document.removeEventListener("keydown", esc);
   }, [open]);
 
-  const all = [...nav.slice(0, 4), { href: "/our-systems", label: "Our systems", icon: "shield" }, ...nav.slice(4), { href: "/recent-work", label: "Recent work", icon: "home" }, { href: "/contact", label: "Contact", icon: "phone" }];
+  const services = nav.slice(0, 4);
+  const more = [
+    { href: "/our-systems", label: "Our systems", icon: "shield" },
+    { href: "/recent-work", label: "Recent work", icon: "star" },
+    ...nav.slice(4),
+    { href: "/contact", label: "Contact", icon: "phone" },
+  ];
+  const tab = open ? 0 : -1;
 
   return (
     <>
@@ -38,6 +46,7 @@ export function Header({ phone, rating, nav }: { phone: string; rating: { label:
         <div className="wrap">
           <Link href="/" className="brand" aria-label="Wavelength Electrical home">
             <LogoMark size={64} animated id="hdr" />
+            <span className="brand-text"><b>Wavelength</b><small>Electrical · Sussex</small></span>
           </Link>
           <nav className="nav" aria-label="Main">
             {nav.map((n) => (
@@ -45,8 +54,12 @@ export function Header({ phone, rating, nav }: { phone: string; rating: { label:
             ))}
             <Link href="/find" className="btn btn-volt btn-sm" style={{ marginLeft: 8 }}>Free quote</Link>
           </nav>
-          <button className={`burger ${open ? "x" : ""}`} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>
-            <i /><i /><i />
+          <a href={tel} className="mcall" aria-label={`Call ${phone}`}>
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6.6 3h3l1.5 4.5-2.2 1.6a12 12 0 0 0 6 6l1.6-2.2L21 14.4v3c0 1.4-1.2 2.6-2.6 2.6C10 19.6 4.4 14 4 5.6 4 4.2 5.2 3 6.6 3Z" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" /></svg>
+          </a>
+          <button className={`burger2 ${open ? "x" : ""}`} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>
+            <span className="bars" aria-hidden="true"><i /><i /><i /></span>
+            <span className="lbl">{open ? "Close" : "Menu"}</span>
           </button>
         </div>
       </header>
@@ -58,21 +71,43 @@ export function Header({ phone, rating, nav }: { phone: string; rating: { label:
         </svg>
         <div className="mmenu-inner">
           <div className="mmenu-top">
-            <LogoMark size={56} id="mm" />
-            <button className="burger x on-blue" aria-label="Close menu" onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}><i /><i /><i /></button>
+            <Link href="/" className="brand" tabIndex={tab}>
+              <LogoMark size={52} id="mm" />
+              <span className="brand-text light"><b>Wavelength</b><small>Electrical · Sussex</small></span>
+            </Link>
+            <button className="burger2 x on-blue" aria-label="Close menu" onClick={() => setOpen(false)} tabIndex={tab}>
+              <span className="bars" aria-hidden="true"><i /><i /><i /></span>
+              <span className="lbl">Close</span>
+            </button>
           </div>
-          <nav aria-label="Mobile">
-            {all.map((n, i) => (
-              <Link key={n.href} href={n.href} style={{ transitionDelay: open ? `${0.18 + i * 0.05}s` : "0s" }} tabIndex={open ? 0 : -1}>
-                {n.icon && <Icon name={n.icon} size={34} variant="volt" />}
+
+          <p className="mm-label">What we fit</p>
+          <nav className="mm-tiles" aria-label="Services">
+            {services.map((n, i) => {
+              const Art = (n.icon && CHARACTER_FOR[n.icon]) || SunPanel;
+              return (
+                <Link key={n.href} href={n.href} className={`mm-tile t${i}`} style={{ transitionDelay: open ? `${0.2 + i * 0.06}s` : "0s" }} tabIndex={tab} aria-current={path === n.href ? "page" : undefined}>
+                  <span className="mm-art"><Art size={92} /></span>
+                  <span className="mm-name">{n.label}</span>
+                </Link>
+              );
+            })}
+          </nav>
+
+          <p className="mm-label">Wavelength</p>
+          <nav className="mm-list" aria-label="Mobile">
+            {more.map((n, i) => (
+              <Link key={n.href} href={n.href} style={{ transitionDelay: open ? `${0.4 + i * 0.04}s` : "0s" }} tabIndex={tab} aria-current={path === n.href ? "page" : undefined}>
+                <Icon name={n.icon ?? "wave"} size={34} variant="volt" />
                 <span>{n.label}</span>
-                <b aria-hidden="true">→</b>
               </Link>
             ))}
           </nav>
-          <div className="mmenu-cta" style={{ transitionDelay: open ? `${0.2 + all.length * 0.05}s` : "0s" }}>
-            <Link href="/find" className="btn btn-volt" tabIndex={open ? 0 : -1}>Get my free quote</Link>
-            <a href={tel} className="btn btn-ghost" tabIndex={open ? 0 : -1}>Call {phone}</a>
+
+          <div className="mmenu-cta" style={{ transitionDelay: open ? "0.65s" : "0s" }}>
+            <p className="mm-rating"><span className="stars" aria-hidden="true">★★★★★</span> {rating.label} on Google · {rating.count} reviews</p>
+            <Link href="/find" className="btn btn-volt" tabIndex={tab}>Get my free quote →</Link>
+            <a href={tel} className="btn btn-ghost" tabIndex={tab}>Call {phone}</a>
           </div>
         </div>
       </div>
