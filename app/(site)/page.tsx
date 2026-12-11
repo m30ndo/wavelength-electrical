@@ -11,6 +11,8 @@ import { BatteryBuddy, BoltMascot, CHARACTER_FOR, ChargerBuddy, HomeScene, SunPa
 import { Curve } from "@/components/Curve";
 import { StickyBar } from "@/components/StickyBar";
 
+export const metadata = { alternates: { canonical: "/" }, openGraph: { url: "/" } };
+
 export default async function Home() {
   const [settings, services, videos, projects, reviews, posts, faqs, products] = await Promise.all([
     getSettings(), getServices(), getVideos(), getProjects(), getReviews(), getPosts(), getFaqs(), getProducts(),
@@ -20,14 +22,6 @@ export default async function Home() {
   const h = settings.home;
   const [before, after] = h.title.includes(h.highlight) ? [h.title.replace(h.highlight, ""), h.highlight] : [h.title, ""];
 
-  const ld = {
-    "@context": "https://schema.org",
-    "@type": "Electrician",
-    name: settings.company.name,
-    telephone: settings.company.phone,
-    address: { "@type": "PostalAddress", streetAddress: "Unit 5, Winston Business Centre, 43 Chartwell Road", addressLocality: "Lancing", postalCode: "BN15 8TU", addressCountry: "GB" },
-    areaServed: "West Sussex",
-  };
 
   const why = [
     { Art: SunPanel, title: "Make your own power.", text: "A solar system designed around your roof, with your projected savings shown before you commit.", href: "/solar-panels", cta: "Explore solar" },
@@ -202,7 +196,6 @@ export default async function Home() {
       </section>
 
       <CtaBand />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
     </>
   );
 }

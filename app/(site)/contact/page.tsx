@@ -5,7 +5,7 @@ import { EnergyRule } from "@/components/EnergyRule";
 import { Icon } from "@/components/Icon";
 import { CtaBand, Faqs } from "@/components/Blocks";
 
-export const metadata = { title: "Contact us", description: "Call, visit or start a free quote with Wavelength Electrical in Lancing. Solar, batteries, EV chargers, heat pumps and electrical work across Sussex." };
+export const metadata = { title: "Contact Us: Free Solar & EV Charger Surveys", description: "Call 01903 366473, visit us in Lancing or start a free quote. Solar panels, batteries, EV chargers, heat pumps and electrical work across Sussex.", alternates: { canonical: "/contact" } };
 
 export default async function Contact() {
   const [s, towns] = await Promise.all([getSettings(), getTowns()]);

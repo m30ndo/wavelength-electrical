@@ -3,6 +3,7 @@ import { Footer } from "@/components/Footer";
 import { getServices, getSettings, getTowns } from "@/lib/data";
 import { Doors, DOORS_BOOT } from "@/components/motion/Doors";
 import { SiteMotion } from "@/components/motion/SiteMotion";
+import { JsonLd, businessLd } from "@/lib/seo";
 
 export const revalidate = 60;
 
@@ -29,6 +30,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <Header phone={settings.company.phone} rating={settings.google_rating} nav={nav} />
       <main id="main">{children}</main>
       <Footer settings={settings} services={services} towns={towns} />
+      <JsonLd data={businessLd(settings, services, towns)} />
     </>
   );
 }

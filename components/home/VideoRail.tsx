@@ -37,7 +37,6 @@ export function VideoRail({ videos, instagram }: { videos: Video[]; instagram?: 
     opener.current = from;
     show(i);
     document.body.style.overflow = "hidden";
-    window.lenis?.stop();
     requestAnimationFrame(() => {
       const p = player.current;
       if (!p || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -49,7 +48,6 @@ export function VideoRail({ videos, instagram }: { videos: Video[]; instagram?: 
   const close = () => {
     setCur(null);
     document.body.style.overflow = "";
-    window.lenis?.start();
     opener.current?.focus();
   };
 

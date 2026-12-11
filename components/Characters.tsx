@@ -164,8 +164,6 @@ export function HomeScene({ className }: { className?: string }) {
       </g>
       <circle cx={430} cy={78} r={42} fill={VOLT} stroke={NAVY} strokeWidth={3.5} />
       <Face x={430} y={80} s={1.2} />
-      {/* sunbeam to roof */}
-      <path d="M396 108 L300 196" stroke={VOLT} strokeWidth={4} strokeDasharray="3 15" strokeLinecap="round" className="beam" />
       {/* house */}
       <rect x={120} y={226} width={290} height={196} rx={10} fill={WHITE} stroke={NAVY} strokeWidth={4} />
       <path d="M96 236 L265 118 L434 236 Z" fill={ROYAL} stroke={NAVY} strokeWidth={4} strokeLinejoin="round" />
@@ -175,6 +173,9 @@ export function HomeScene({ className }: { className?: string }) {
         <path d="M231 174 L299 214 M216 214 L282 166 M246 223 L310 176" stroke={SKY} strokeWidth={2.4} />
       </g>
       <rect x={330} y={130} width={30} height={58} fill={WHITE} stroke={NAVY} strokeWidth={3.5} />
+      {/* sunbeam: arcs over the chimney and lands on the panels */}
+      <path className="beam" d="M394 106 C 356 92 318 118 290 178" stroke={VOLT} strokeWidth={4} strokeDasharray="3 15" strokeLinecap="round" fill="none" />
+      <circle className="zap-hit" cx={289} cy={180} r={7} fill={VOLT} stroke={NAVY} strokeWidth={2} />
       {/* door & windows */}
       <rect x={236} y={318} width={58} height={104} rx={29} fill={ROYAL} stroke={NAVY} strokeWidth={3.5} />
       <circle cx={280} cy={372} r={4} fill={VOLT} />
@@ -185,7 +186,7 @@ export function HomeScene({ className }: { className?: string }) {
         </g>
       ))}
       {/* marching energy: panels to battery */}
-      <path className="beam" d="M322 192 C 400 192 462 236 470 296" stroke={VOLT} strokeWidth={4} strokeDasharray="3 15" strokeLinecap="round" fill="none" />
+      <path className="beam" d="M316 200 C 392 212 460 244 470 296" stroke={VOLT} strokeWidth={4} strokeDasharray="3 15" strokeLinecap="round" fill="none" />
       {/* battery buddy beside house */}
       <g className="bob" style={{ animationDelay: ".4s" }}>
         <rect x={438} y={306} width={64} height={112} rx={16} fill={BRIGHT} stroke={NAVY} strokeWidth={3.5} />

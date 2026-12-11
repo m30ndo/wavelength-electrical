@@ -2,7 +2,7 @@ import { getProjects, getVideos } from "@/lib/data";
 import { PageHero } from "@/components/PageHero";
 import { CtaBand, ProjectCard, ReelCard } from "@/components/Blocks";
 
-export const metadata = { title: "Recent work", description: "Solar, battery and EV charger installs recently completed by our in-house team across Sussex." };
+export const metadata = { title: "Recent Solar, Battery & EV Charger Installs in Sussex", description: "See solar panel, home battery and EV charger installations recently completed by our in-house team across Lancing, Worthing, Brighton and Sussex.", alternates: { canonical: "/recent-work" } };
 
 export default async function RecentWork() {
   const [projects, videos] = await Promise.all([getProjects(), getVideos()]);

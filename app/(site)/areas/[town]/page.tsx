@@ -4,10 +4,14 @@ import { PageHero } from "@/components/PageHero";
 import { CtaBand, Markdown, ProjectCard, TechTile } from "@/components/Blocks";
 import { PostcodeStart } from "@/components/PostcodeStart";
 import Link from "next/link";
+import { JsonLd, abs, breadcrumbLd, BUSINESS_ID } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ town: string }> }) {
   const t = await getTown((await params).town);
-  return t ? { title: `Solar panels in ${t.name}`, description: t.intro } : {};
+  if (!t) return {};
+  const title = `Solar Panels, Batteries & EV Chargers in ${t.name}`;
+  const description = `MCS certified solar panels, home batteries, EV chargers and heat pumps in ${t.name}, fitted by our own engineers from nearby Lancing. Free survey and itemised quote.`;
+  return { title, description, alternates: { canonical: `/areas/${t.slug}` }, openGraph: { title, description, url: `/areas/${t.slug}` } };
 }
 
 export default async function TownPage({ params }: { params: Promise<{ town: string }> }) {
@@ -17,7 +21,7 @@ export default async function TownPage({ params }: { params: Promise<{ town: str
   const local = projects.filter((p) => p.town?.toLowerCase() === t.name.toLowerCase());
   return (
     <>
-      <PageHero eyebrow={`Serving ${t.name}`} title={`Solar panels and batteries in ${t.name}`} lead={t.intro} icon="solar" crumbs={[{ href: `/areas/${t.slug}`, label: t.name }]} chips={["Local, Lancing-based team", "Free surveys", "MCS certified"]} />
+      <PageHero eyebrow={`Serving ${t.name}`} title={`Solar panels, batteries and EV chargers in ${t.name}`} lead={t.intro} icon="solar" crumbs={[{ href: `/areas/${t.slug}`, label: t.name }]} chips={["Local, Lancing-based team", "Free surveys", "MCS certified"]} />
       <section className="band">
         <div className="wrap grid g2" style={{ gap: 48, alignItems: "start" }}>
           <div style={{ display: "grid", gap: 16 }}>
@@ -45,7 +49,11 @@ export default async function TownPage({ params }: { params: Promise<{ town: str
           {towns.filter((x) => x.slug !== t.slug).map((x) => <Link key={x.slug} className="btn btn-line btn-sm" href={`/areas/${x.slug}`}>{x.name}</Link>)}
         </div>
       </section>
-      <CtaBand />
+      <CtaBand title={`Get a free survey in ${t.name}`} />
+      <JsonLd data={[
+        breadcrumbLd([{ name: t.name, path: `/areas/${t.slug}` }]),
+        { "@context": "https://schema.org", "@type": "Service", name: `Solar panels, batteries and EV chargers in ${t.name}`, url: abs(`/areas/${t.slug}`), provider: { "@id": BUSINESS_ID }, areaServed: { "@type": "City", name: t.name } },
+      ]} />
     </>
   );
 }

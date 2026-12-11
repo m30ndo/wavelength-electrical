@@ -11,6 +11,7 @@ import { InsightCard } from "@/components/insights/InsightCard";
 import { VideoRail } from "@/components/home/VideoRail";
 import { EXTRAS } from "@/lib/serviceExtras";
 import { EnergyRule } from "@/components/EnergyRule";
+import { JsonLd, abs, breadcrumbLd, BUSINESS_ID } from "@/lib/seo";
 
 const TECH: Record<string, string> = { "solar-panels": "solar", "battery-storage": "battery", "ev-charging": "ev", "heat-pumps": "heatpump", electrical: "electrical" };
 const CATS: Record<string, string[]> = { "solar-panels": ["solar_panel", "inverter", "mounting"], "battery-storage": ["battery"], "ev-charging": ["ev_charger"], "heat-pumps": ["heat_pump"] };
@@ -19,7 +20,9 @@ const BENEFIT_ICONS = ["pound", "home", "shield", "star", "team", "wave"];
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const s = await getService((await params).slug);
   if (!s) return {};
-  return { title: s.seo_title ?? `${s.name} in Sussex`, description: s.seo_description ?? s.summary };
+  const title = (s.seo_title ?? `${s.name} in Sussex`).replace(/\s*\|\s*Wavelength Electrical\s*$/i, "");
+  const description = s.seo_description ?? s.summary;
+  return { title, description, alternates: { canonical: `/${s.slug}` }, openGraph: { title, description, url: `/${s.slug}` } };
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -178,6 +181,14 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
       <CtaBand title={`Get a free ${s.name.toLowerCase()} survey`} />
+      <JsonLd data={[
+        breadcrumbLd([{ name: s.name, path: `/${slug}` }]),
+        {
+          "@context": "https://schema.org", "@type": "Service", "@id": abs(`/${slug}#service`),
+          name: s.seo_title ?? s.name, serviceType: s.name, description: s.seo_description ?? s.summary, url: abs(`/${slug}`),
+          provider: { "@id": BUSINESS_ID }, areaServed: { "@type": "AdministrativeArea", name: "Sussex" },
+        },
+      ]} />
     </>
   );
 }

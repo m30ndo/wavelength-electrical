@@ -2,6 +2,7 @@ import Link from "next/link";
 import { BoltMascot, CHARACTER_FOR } from "./Characters";
 import { Curve } from "./Curve";
 import { HeroWaves } from "./home/HeroWaves";
+import { JsonLd, breadcrumbLd } from "@/lib/seo";
 
 type Crumb = { href: string; label: string };
 
@@ -35,6 +36,7 @@ export function PageHero({ eyebrow, title, lead, icon, chips, crumbs, children }
         </div>
       </div>
       <Curve />
+      {crumbs && crumbs.length > 0 && !crumbs[0].href.startsWith("/areas") && !/^\/(solar|battery|ev-|heat|electrical)/.test(crumbs[0].href) && <JsonLd data={breadcrumbLd(crumbs.map((c) => ({ name: c.label, path: c.href })))} />}
     </section>
   );
 }

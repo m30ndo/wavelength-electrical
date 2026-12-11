@@ -65,7 +65,10 @@ export function Footer({ settings, services, towns }: { settings: Settings; serv
           </div>
         </div>
         <div className="foot-base">
-          <span>
+          <span className="foot-legal">
+            <Link href="/hub/login" className="staff-bolt" aria-label="Staff login" title="Staff login" rel="nofollow" prefetch={false}>
+              <svg viewBox="80 50 56 112" width="14" height="28" aria-hidden="true"><path d="M118,52 L82,108 L104,108 L90,160 L134,94 L111,94 L130,52 Z" fill="#F8EC62" stroke="#0B1F3F" strokeWidth="5" strokeLinejoin="round" /></svg>
+            </Link>
             {c.legal} · VAT {c.vat} · {c.address}
           </span>
           <span>{(settings.accreditations as string[]).join(" · ")}</span>

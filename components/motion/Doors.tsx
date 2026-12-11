@@ -82,7 +82,7 @@ export function Doors() {
       shut(tl);
       // Load the new page only once the doors have met in the middle.
       tl.add(() => {
-        waiting.current = () => { waiting.current = null; window.lenis?.scrollTo(0, { immediate: true }); window.scrollTo(0, 0); routeDone.current = true; tryReveal(); };
+        waiting.current = () => { waiting.current = null; window.scrollTo(0, 0); routeDone.current = true; tryReveal(); };
         safety.current = setTimeout(() => { waiting.current = null; routeDone.current = true; animDone.current = true; tryReveal(); }, 6000);
         router.push(url.pathname + url.search + url.hash);
       });

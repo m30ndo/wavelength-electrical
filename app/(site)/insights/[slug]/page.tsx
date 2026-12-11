@@ -9,10 +9,11 @@ import { ReadingProgress } from "@/components/insights/ReadingProgress";
 import { Icon } from "@/components/Icon";
 import { cat, fmtDate, readMins, toc } from "@/lib/insights";
 import { Curve } from "@/components/Curve";
+import { JsonLd, abs, breadcrumbLd, BUSINESS_ID } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const p = await getPost((await params).slug);
-  return p ? { title: p.title, description: p.seo_description ?? p.excerpt, openGraph: { images: p.cover_url ? [p.cover_url] : [] } } : {};
+  return p ? { title: p.title, description: p.seo_description ?? p.excerpt, alternates: { canonical: `/insights/${p.slug}` }, openGraph: { type: "article", title: p.title, description: p.seo_description ?? p.excerpt ?? undefined, url: `/insights/${p.slug}`, publishedTime: p.published_at ?? undefined, section: p.category } } : {};
 }
 
 export default async function Article({ params }: { params: Promise<{ slug: string }> }) {
@@ -23,7 +24,16 @@ export default async function Article({ params }: { params: Promise<{ slug: stri
   const contents = toc(p.body);
   const same = all.filter((x) => x.slug !== slug && x.category === p.category);
   const more = [...same, ...all.filter((x) => x.slug !== slug && x.category !== p.category)].slice(0, 3);
-  const ld = { "@context": "https://schema.org", "@type": "Article", headline: p.title, description: p.excerpt, author: { "@type": "Organization", name: "Wavelength Electrical" }, datePublished: p.published_at, image: p.cover_url };
+  const ld = {
+    "@context": "https://schema.org", "@type": "BlogPosting", "@id": abs(`/insights/${p.slug}#article`),
+    headline: p.title, description: p.seo_description ?? p.excerpt, articleSection: p.category, inLanguage: "en-GB",
+    mainEntityOfPage: abs(`/insights/${p.slug}`), url: abs(`/insights/${p.slug}`),
+    image: p.cover_url ? [abs(p.cover_url)] : [abs("/opengraph-image")],
+    datePublished: p.published_at ?? undefined, dateModified: (p as { updated_at?: string }).updated_at ?? p.published_at ?? undefined,
+    author: { "@type": "Organization", name: p.author ?? "Wavelength Electrical", url: abs("/about") },
+    publisher: { "@id": BUSINESS_ID, "@type": "Organization", name: "Wavelength Electrical", logo: { "@type": "ImageObject", url: abs("/icon.svg") } },
+    wordCount: (p.body ?? "").split(/\s+/).length,
+  };
   return (
     <>
       <ReadingProgress />
@@ -81,7 +91,7 @@ export default async function Article({ params }: { params: Promise<{ slug: stri
         </section>
       )}
       <CtaBand />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <JsonLd data={[ld, breadcrumbLd([{ name: "Insights", path: "/insights" }, { name: p.title, path: `/insights/${p.slug}` }])]} />
     </>
   );
 }

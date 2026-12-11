@@ -3,26 +3,17 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Lenis from "lenis";
 
-declare global { interface Window { lenis?: Lenis } }
 
-/** Site-wide motion: smooth scroll, header that hides on scroll down, magnetic buttons, tilting tiles and section reveals. */
+/** Site-wide motion (normal browser scrolling): header that hides on scroll down, magnetic buttons, tilting tiles and section reveals. */
 export function SiteMotion() {
   const path = usePathname();
 
-  // Smooth scroll and the header, once.
+  // The header, once.
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     gsap.registerPlugin(ScrollTrigger);
     document.documentElement.classList.add("motion");
-    const lenis = new Lenis({ lerp: 0.1 });
-    window.lenis = lenis;
-    lenis.on("scroll", ScrollTrigger.update);
-    const tick = (t: number) => lenis.raf(t * 1000);
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
-
     const header = document.querySelector<HTMLElement>(".header");
     let last = 0;
     const onScroll = () => {
@@ -37,9 +28,6 @@ export function SiteMotion() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", onScroll);
-      gsap.ticker.remove(tick);
-      lenis.destroy();
-      window.lenis = undefined;
       document.documentElement.classList.remove("motion");
     };
   }, []);
@@ -47,7 +35,6 @@ export function SiteMotion() {
   // Per page: magnetic buttons, tilt tiles, reveals.
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    window.lenis?.scrollTo(0, { immediate: true });
     const offs: (() => void)[] = [];
     const ctx = gsap.context(() => {
       document.querySelectorAll<HTMLElement>(".btn-volt, .btn-royal, .mag").forEach((b) => {

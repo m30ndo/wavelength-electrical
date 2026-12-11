@@ -3,7 +3,7 @@ import { PageHero } from "@/components/PageHero";
 import { Icon } from "@/components/Icon";
 import { CtaBand } from "@/components/Blocks";
 
-export const metadata = { title: "Meet the team", description: "The in-house engineers and electricians who survey, install and look after every Wavelength system." };
+export const metadata = { title: "Meet the Team: In-House Solar & Electrical Engineers", description: "Meet the in-house engineers and electricians who survey, install and look after every Wavelength Electrical system across Sussex. No subcontractors, ever.", alternates: { canonical: "/team" } };
 
 export default async function TeamPage() {
   const team = await getTeam();

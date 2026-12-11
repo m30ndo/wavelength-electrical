@@ -8,7 +8,8 @@ import { Icon } from "@/components/Icon";
 import { cat } from "@/lib/insights";
 
 export const metadata = {
-  title: "Insights: going electric, explained",
+  title: "Insights: Solar, Heat Pump, Battery & EV Guides",
+  alternates: { canonical: "/insights" },
   description: "Plain-English guides to solar panels, home batteries, heat pumps, EV charging, grants and energy prices, written by Wavelength's engineers in Lancing.",
 };
 

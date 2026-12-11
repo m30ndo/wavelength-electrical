@@ -9,7 +9,8 @@ import { Accreditations } from "@/components/Accreditations";
 import { BatteryBuddy, BoltMascot, CHARACTER_FOR, ChargerBuddy, HeatPumpBuddy, SunPanel } from "@/components/Characters";
 
 export const metadata = {
-  title: "About us",
+  title: "About Us: Sussex Solar & Electrical Engineers in Lancing",
+  alternates: { canonical: "/about" },
   description: "Wavelength Electrical: a Lancing team of electricians and renewable energy engineers fitting solar, batteries, EV chargers and heat pumps across Sussex, with no subcontractors.",
 };
 

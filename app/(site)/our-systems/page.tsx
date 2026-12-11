@@ -4,7 +4,7 @@ import { PageHero } from "@/components/PageHero";
 import { Icon } from "@/components/Icon";
 import { CtaBand } from "@/components/Blocks";
 
-export const metadata = { title: "Our systems: why we choose the kit we fit", description: "The solar panels, batteries, inverters and EV chargers we install, and why we chose them." };
+export const metadata = { title: "Our Systems: The Solar Panels, Batteries & Chargers We Fit", description: "The solar panels, inverters, home batteries and EV chargers we install, from brands like SolarEdge, Tesla, Sigenergy and myenergi, and why we chose them.", alternates: { canonical: "/our-systems" } };
 
 const TABS = [
   { id: "solar", label: "Panels & mounting", icon: "solar", cats: ["solar_panel", "inverter", "mounting"] },

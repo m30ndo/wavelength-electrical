@@ -11,7 +11,7 @@ const STEPS: [string, string][] = [
   ["Switch-on and aftercare", "We register your system and stay on hand afterwards."],
 ];
 
-/** "How it works": on wide screens the steps slide sideways as you scroll and the wave line draws itself. */
+/** "How it works": five steps in a row; on wide screens the wave line draws itself as you scroll past. */
 export function HowTrack() {
   const sec = useRef<HTMLElement>(null);
   // Layout effect so the pin is undone before React removes the section on a page change.
@@ -21,16 +21,11 @@ export function HowTrack() {
     const mm = gsap.matchMedia();
     mm.add("(min-width: 901px)", () => {
       const s = sec.current!;
-      const tr = s.querySelector<HTMLElement>(".how-track")!;
       const line = s.querySelector<SVGPathElement>(".how-line path")!;
       const len = line.getTotalLength();
       gsap.set(line, { strokeDasharray: len, strokeDashoffset: len });
-      const dist = () => Math.max(0, tr.scrollWidth - window.innerWidth + 80);
-      const tw = gsap.to(tr, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: s, start: "top top", end: () => "+=" + (dist() + 400), pin: true, scrub: 0.6, invalidateOnRefresh: true } });
-      gsap.to(line, { strokeDashoffset: 0, ease: "none", scrollTrigger: { trigger: s, start: "top top", end: () => "+=" + (dist() + 400), scrub: 0.6 } });
-      s.querySelectorAll(".how-step").forEach((st) =>
-        gsap.from(st, { opacity: 0.25, scale: 0.94, scrollTrigger: { trigger: st, containerAnimation: tw, start: "left 85%", end: "left 55%", scrub: true } }),
-      );
+      gsap.to(line, { strokeDashoffset: 0, ease: "none", scrollTrigger: { trigger: s.querySelector(".how-track"), start: "top 85%", end: "bottom 45%", scrub: true } });
+      gsap.from(s.querySelectorAll(".how-step"), { opacity: 0, y: 30, stagger: 0.12, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: s.querySelector(".how-track"), start: "top 80%" } });
     });
     return () => mm.revert();
   }, []);

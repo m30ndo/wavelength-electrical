@@ -1,7 +1,7 @@
 import { Finder } from "@/components/Finder";
 import { getSettings } from "@/lib/data";
 
-export const metadata = { title: "Find your energy tech", description: "Answer a few quick questions and get a suggested solar, battery and EV plan for your home." };
+export const metadata = { title: "Free Quote: Find the Right Energy Tech for Your Home", description: "Answer a few quick questions and get a suggested solar, battery, EV charger or heat pump plan for your Sussex home, then a free survey and itemised quote.", alternates: { canonical: "/find" } };
 
 export default async function FindPage({ searchParams }: { searchParams: Promise<{ postcode?: string; tech?: string }> }) {
   const [sp, settings] = await Promise.all([searchParams, getSettings()]);
