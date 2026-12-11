@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { LogoMark } from "../Logo";
+import { VideoCover } from "../VideoCover";
 import { SERIES, type Video } from "@/lib/data";
 
 function source(url: string) {
@@ -85,15 +85,9 @@ export function VideoRail({ videos, instagram }: { videos: Video[]; instagram?: 
         </div>
         <div className="vr-rail" ref={rail} tabIndex={0} aria-label="Videos" onKeyDown={(e) => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); }}>
           {list.map((x, i) => {
-            const se = SERIES[x.series] ?? SERIES.explains;
             return (
               <button key={x.id ?? i} type="button" className={`vr-reel s-${x.series}`} onClick={(e) => open(i, e.currentTarget)} aria-label={`Play video: ${x.title}`}>
-                {x.cover_url && <img src={x.cover_url} alt="" loading="lazy" />}
-                <span className="vr-shade" />
-                <span className="vr-logo"><LogoMark size={46} id={`vr${i}`} /></span>
-                <span className="vr-play" aria-hidden="true">▶</span>
-                <span className="vr-ser">{se.name}</span>
-                <b>{x.title}</b>
+                <VideoCover v={x} idx={i} />
               </button>
             );
           })}

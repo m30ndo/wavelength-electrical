@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getSettings, getTowns } from "@/lib/data";
 import { PageHero } from "@/components/PageHero";
+import { EnergyRule } from "@/components/EnergyRule";
 import { Icon } from "@/components/Icon";
 import { CtaBand, Faqs } from "@/components/Blocks";
 
@@ -23,6 +24,7 @@ export default async function Contact() {
       <section className="band soft">
         <div className="wrap">
           <div className="section-head rv"><div style={{ display: "grid", gap: 12 }}><span className="eyebrow">What happens next</span><h2>From hello to switch-on</h2></div></div>
+          <EnergyRule className="steps-rule" />
           <ol className="next-steps">
             {[
               ["We call you back", "To understand what you're after and book a survey at a time that suits you."],

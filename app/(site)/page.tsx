@@ -4,6 +4,7 @@ import { HeroWaves } from "@/components/home/HeroWaves";
 import { VideoRail } from "@/components/home/VideoRail";
 import { HowTrack } from "@/components/home/HowTrack";
 import { BigReviews } from "@/components/home/BigReviews";
+import { EnergyRule } from "@/components/EnergyRule";
 import { PostcodeStart } from "@/components/PostcodeStart";
 import { CtaBand, Faqs, ProjectCard } from "@/components/Blocks";
 import { BatteryBuddy, BoltMascot, CHARACTER_FOR, ChargerBuddy, HomeScene, SunPanel } from "@/components/Characters";
@@ -87,6 +88,7 @@ export default async function Home() {
         </div>
       </section>
 
+      <div className="wrap"><EnergyRule /></div>
       <section className="band white">
         <div className="wrap">
           <div className="section-head">
@@ -143,6 +145,7 @@ export default async function Home() {
 
       <VideoRail videos={videos} instagram={settings.social.instagram || undefined} />
 
+      <div className="wrap" style={{ paddingBlock: 8 }}><EnergyRule /></div>
       <BigReviews reviews={reviews} rating={settings.google_rating} />
 
       {projects.length > 0 && (

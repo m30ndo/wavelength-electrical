@@ -4,22 +4,13 @@ import { BoltMascot } from "./Characters";
 import { Icon } from "./Icon";
 import { SERIES, type Project, type Review, type Video } from "@/lib/data";
 import { ReelPlayer } from "./ReelPlayer";
+import { EnergyRule } from "./EnergyRule";
+import { VideoCover } from "./VideoCover";
 
 export function ReelCard({ v, idx = 0 }: { v: Video; idx?: number }) {
-  const s = SERIES[v.series] ?? SERIES.explains;
   return (
     <ReelPlayer url={v.url ?? null} title={v.title}>
-      {v.cover_url ? <img src={v.cover_url} alt="" loading="lazy" /> : null}
-      <span className="bug">
-        <LogoMark size={40} id={`reel${idx}`} />
-      </span>
-      <span className="play" aria-hidden="true">
-        <svg width="22" height="22" viewBox="0 0 24 24"><path d="M7 4 L20 12 L7 20 Z" fill="#0B1F3F" /></svg>
-      </span>
-      <span className="band-b" style={{ background: s.bg, borderTop: `3px solid ${v.series === "install" ? "var(--navy)" : s.tag}` }}>
-        <span style={{ color: s.tag }}>{s.name}</span>
-        <b style={{ color: s.fg }}>{v.title}</b>
-      </span>
+      <VideoCover v={v} idx={idx} />
     </ReelPlayer>
   );
 }
@@ -106,6 +97,7 @@ export function CtaBand({ title = "Find out what solar could do for your home", 
   return (
     <section className="band">
       <div className="wrap">
+        <EnergyRule className="cta-rule" />
         <div className="cta-band">
           <div style={{ display: "grid", gap: 10, position: "relative" }}>
             <h2 style={{ color: "var(--navy)" }}>{title}</h2>

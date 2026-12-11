@@ -165,7 +165,7 @@ export function HomeScene({ className }: { className?: string }) {
       <circle cx={430} cy={78} r={42} fill={VOLT} stroke={NAVY} strokeWidth={3.5} />
       <Face x={430} y={80} s={1.2} />
       {/* sunbeam to roof */}
-      <path d="M396 108 L300 196" stroke={VOLT} strokeWidth={6} strokeDasharray="4 14" strokeLinecap="round" className="beam" />
+      <path d="M396 108 L300 196" stroke={VOLT} strokeWidth={4} strokeDasharray="3 15" strokeLinecap="round" className="beam" />
       {/* house */}
       <rect x={120} y={226} width={290} height={196} rx={10} fill={WHITE} stroke={NAVY} strokeWidth={4} />
       <path d="M96 236 L265 118 L434 236 Z" fill={ROYAL} stroke={NAVY} strokeWidth={4} strokeLinejoin="round" />
@@ -185,7 +185,7 @@ export function HomeScene({ className }: { className?: string }) {
         </g>
       ))}
       {/* marching energy: panels to battery */}
-      <path className="beam" d="M322 192 C 400 192 462 236 470 296" stroke={VOLT} strokeWidth={6} strokeDasharray="4 14" strokeLinecap="round" fill="none" />
+      <path className="beam" d="M322 192 C 400 192 462 236 470 296" stroke={VOLT} strokeWidth={4} strokeDasharray="3 15" strokeLinecap="round" fill="none" />
       {/* battery buddy beside house */}
       <g className="bob" style={{ animationDelay: ".4s" }}>
         <rect x={438} y={306} width={64} height={112} rx={16} fill={BRIGHT} stroke={NAVY} strokeWidth={3.5} />
@@ -196,7 +196,7 @@ export function HomeScene({ className }: { className?: string }) {
         <rect x={458} y={298} width={24} height={10} rx={4} fill={ROYAL} stroke={NAVY} strokeWidth={2.8} />
       </g>
       {/* marching energy: battery to the charger */}
-      <path className="beam" d="M470 420 C 470 444 450 448 424 448 L 178 448 C 156 448 149 430 149 392" stroke={VOLT} strokeWidth={6} strokeDasharray="4 14" strokeLinecap="round" fill="none" />
+      <path className="beam" d="M470 420 C 470 444 450 448 424 448 L 178 448 C 156 448 149 430 149 392" stroke={VOLT} strokeWidth={4} strokeDasharray="3 15" strokeLinecap="round" fill="none" />
       {/* charger on the wall */}
       <rect x={132} y={340} width={34} height={50} rx={10} fill={ROYAL} stroke={NAVY} strokeWidth={3} />
       <circle cx={149} cy={358} r={7} fill={VOLT} stroke={NAVY} strokeWidth={2.4} />

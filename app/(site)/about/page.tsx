@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getProjects, getServices, getSettings, getTeam } from "@/lib/data";
 import { PageHero } from "@/components/PageHero";
+import { EnergyRule } from "@/components/EnergyRule";
 import { Icon } from "@/components/Icon";
 import { CtaBand, Markdown } from "@/components/Blocks";
 import { ReelPlayer } from "@/components/ReelPlayer";
@@ -80,6 +81,7 @@ export default async function AboutPage() {
       <section className="band">
         <div className="wrap">
           <div className="section-head rv"><div style={{ display: "grid", gap: 12 }}><span className="eyebrow">How we work</span><h2>One team, from first visit to years later</h2></div></div>
+          <EnergyRule className="steps-rule" />
           <ol className="next-steps">
             {[
               ["Free survey", "An engineer visits, checks your roof, fuse board and the best spots for kit."],

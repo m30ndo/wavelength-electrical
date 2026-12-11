@@ -10,6 +10,7 @@ import { ServiceFlow } from "@/components/service/ServiceFlow";
 import { InsightCard } from "@/components/insights/InsightCard";
 import { VideoRail } from "@/components/home/VideoRail";
 import { EXTRAS } from "@/lib/serviceExtras";
+import { EnergyRule } from "@/components/EnergyRule";
 
 const TECH: Record<string, string> = { "solar-panels": "solar", "battery-storage": "battery", "ev-charging": "ev", "heat-pumps": "heatpump", electrical: "electrical" };
 const CATS: Record<string, string[]> = { "solar-panels": ["solar_panel", "inverter", "mounting"], "battery-storage": ["battery"], "ev-charging": ["ev_charger"], "heat-pumps": ["heat_pump"] };
@@ -55,6 +56,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <div className="section-head rv">
             <div style={{ display: "grid", gap: 12 }}><span className="eyebrow">Why it's worth it</span><h2>Why homeowners choose us for {s.name.toLowerCase()}</h2></div>
           </div>
+          <EnergyRule className="steps-rule" />
           <div className="benefits">
             {s.benefits.map((b, i) => (
               <div key={b} className="benefit rv">

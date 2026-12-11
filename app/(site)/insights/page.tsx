@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getPosts } from "@/lib/data";
 import { PageHero } from "@/components/PageHero";
+import { EnergyRule } from "@/components/EnergyRule";
 import { CtaBand } from "@/components/Blocks";
 import { InsightCard } from "@/components/insights/InsightCard";
 import { Icon } from "@/components/Icon";
@@ -36,6 +37,7 @@ export default async function Insights({ searchParams }: { searchParams: Promise
               </Link>
             ))}
           </nav>
+          <EnergyRule className="steps-rule" />
           {lead ? (
             <>
               <div className="rv" style={{ marginBottom: 24 }}><InsightCard p={lead} big /></div>

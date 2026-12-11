@@ -578,21 +578,21 @@ html { scroll-padding-top: 90px; }
 .flow-band h2 { color: #fff; }
 .flow-band .eyebrow { color: var(--volt); }
 .sflow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 16px; position: relative; }
-.sflow::before { content: ""; position: absolute; left: calc(50% / var(--n)); right: calc(50% / var(--n)); top: 37px; height: 6px; border-radius: 3px; background: repeating-linear-gradient(90deg, var(--volt) 0 10px, transparent 10px 24px); animation: march 1s linear infinite; }
-@keyframes march { to { background-position: 24px 0; } }
+.sflow::before { content: ""; position: absolute; left: calc(50% / var(--n)); right: calc(50% / var(--n)); top: 37px; height: 4px; border-radius: 2px; background: repeating-linear-gradient(90deg, var(--volt) 0 7px, transparent 7px 18px); animation: march .9s linear infinite; }
+@keyframes march { to { background-position: 18px 0; } }
 .sflow li { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
 .sflow-ic { border-radius: 22px; box-shadow: 0 0 0 8px var(--navy); }
 .sflow b { color: #fff; font: 900 19px var(--head); margin-top: 6px; }
 .sflow span { font-size: 15px; max-width: 16em; }
 @media (max-width: 760px) {
   .sflow { grid-template-columns: 1fr; gap: 22px; }
-  .sflow::before { left: 34px; right: auto; top: 37px; bottom: 37px; width: 6px; height: auto; background: repeating-linear-gradient(180deg, var(--volt) 0 10px, transparent 10px 24px); animation-name: marchv; }
+  .sflow::before { left: 34px; right: auto; top: 37px; bottom: 37px; width: 4px; height: auto; background: repeating-linear-gradient(180deg, var(--volt) 0 7px, transparent 7px 18px); animation-name: marchv; }
   .sflow li { display: grid; grid-template-columns: 74px 1fr; column-gap: 18px; text-align: left; align-items: center; }
   .sflow-ic { grid-row: span 2; }
   .sflow b { margin: 0; align-self: end; }
   .sflow span { align-self: start; }
 }
-@keyframes marchv { to { background-position: 0 24px; } }
+@keyframes marchv { to { background-position: 0 18px; } }
 
 /* Service details */
 .sgrid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
@@ -765,3 +765,41 @@ html { scroll-padding-top: 90px; }
 .header .nav a { white-space: nowrap; }
 @media (max-width: 1400px) { .header .nav a:not(.btn) { padding: 10px 7px; font-size: 14.5px; gap: 6px; } }
 @media (max-width: 1200px) { .header .nav { display: none !important; } .header .burger { display: inline-grid !important; } }
+
+/* The marching yellow power line, used around the site */
+.erule { position: relative; height: 40px; margin: 28px 0; }
+.erule svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.erule path { fill: none; stroke-linecap: round; stroke-dasharray: 3 15; animation: beam 1.4s linear infinite; }
+.erule-case { stroke: var(--navy); stroke-width: 6; }
+.erule-ant { stroke: var(--volt); stroke-width: 3.5; }
+.erule.dark .erule-ant { stroke-width: 3; }
+.erule i { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--volt); border: 3px solid var(--navy); box-shadow: 0 0 0 0 rgba(248,236,98,.6); animation: node 2.4s ease-out infinite; }
+.erule i:nth-of-type(2) { animation-delay: .8s; }
+.erule i:nth-of-type(3) { animation-delay: 1.6s; }
+.erule.dark i { border-color: #06132a; }
+@keyframes node { 0% { box-shadow: 0 0 0 0 rgba(248,236,98,.6); } 70%, 100% { box-shadow: 0 0 0 12px rgba(248,236,98,0); } }
+.cta-rule { margin: 0 0 22px; }
+.steps-rule { margin: -6px 0 26px; }
+.foot-rule { margin: -14px 0 34px; opacity: .9; }
+
+/* A thin power line along the bottom of the header once you scroll */
+.header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: repeating-linear-gradient(90deg, var(--volt) 0 7px, transparent 7px 18px); opacity: 0; transition: opacity .4s; animation: march .9s linear infinite; }
+.header.solid::after { opacity: 1; }
+
+/* Designed video covers */
+.vcover { position: absolute; inset: 0; display: block; overflow: hidden; }
+.vcover::before { content: ""; position: absolute; left: 50%; top: 34%; width: 120%; aspect-ratio: 1; transform: translate(-50%, -50%); background: radial-gradient(circle, rgba(255,255,255,.28), rgba(255,255,255,0) 60%); }
+.vcover-waves { position: absolute; inset: 0; width: 100%; height: 100%; }
+.vcover-ant { animation: beam 1.4s linear infinite; }
+.vcover-logo { position: absolute; top: 14px; left: 14px; }
+.vcover-art { position: absolute; left: 50%; top: 13%; width: 74%; margin-left: -37%; }
+.vcover-art svg { width: 100%; height: auto; }
+.vcover-play { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px; border-radius: 50%; background: var(--volt); color: var(--navy); border: 3px solid var(--navy); display: grid; place-items: center; font-size: 20px; padding-left: 4px; animation: vring 2.4s infinite; transition: transform .4s; }
+.vr-reel:hover .vcover-play, .reel:hover .vcover-play { transform: scale(1.12); }
+.vcover-txt { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 18px 20px; display: grid; gap: 6px; text-align: left; }
+.vcover-ser { font: 800 11px var(--head); letter-spacing: .12em; text-transform: uppercase; }
+.vcover-txt b { font: 900 clamp(18px, 1.6vw, 22px)/1.12 var(--head); letter-spacing: -.02em; }
+.vr-reel { padding: 0; }
+.reel .vcover-art { top: 7%; width: 50%; margin-left: -25%; }
+.reel .vcover-play { top: 56%; width: 54px; height: 54px; margin: -27px; }
+.reel .vcover-txt b { font-size: 17px; }

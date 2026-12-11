@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LogoMark } from "./Logo";
+import { EnergyRule } from "./EnergyRule";
 import type { Service, Settings, Town } from "@/lib/data";
 
 export function Footer({ settings, services, towns }: { settings: Settings; services: Service[]; towns: Town[] }) {
@@ -12,6 +13,7 @@ export function Footer({ settings, services, towns }: { settings: Settings; serv
     </svg>
     <footer className="footer">
       <div className="wrap">
+        <EnergyRule dark className="foot-rule" />
         <div className="grid g4" style={{ gap: 32 }}>
           <div style={{ display: "grid", gap: 14, alignContent: "start" }}>
             <LogoMark size={72} id="ftr" />
