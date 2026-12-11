@@ -859,3 +859,7 @@ html { scroll-padding-top: 90px; }
 .mmenu .mm-tile .mm-name { position: relative; color: #fff; font: 900 18px/1.1 var(--head); }
 .mmenu .mm-tile.t0 .mm-name { color: var(--navy); }
 @media (max-width: 380px) { .mmenu .mm-list a { font-size: 15.5px; gap: 8px; } .mmenu .mm-list a svg { width: 30px; height: 30px; } .mmenu .mm-tiles a.mm-tile { min-height: 104px; } .mm-art { width: 78px; } .mm-label { margin: 16px 0 8px; } }
+/* Doors: a thin glowing seam where they meet */
+.doors .seam { position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; margin-left: -1.5px; background: var(--volt); box-shadow: 0 0 18px 2px rgba(248,236,98,.7); opacity: 0; }
+.doors-first .doors .seam { opacity: 1; }
+.dlogo { z-index: 1; }

@@ -14,43 +14,54 @@ export function Doors() {
   const html = () => document.documentElement;
   const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const flashAndOpen = () => {
-    const tl = gsap.timeline({ onComplete: () => { html().classList.remove("doors-on", "doors-first"); busy.current = false; } });
+  const animDone = useRef(false);
+  const routeDone = useRef(false);
+  const safety = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  /** Doors slide in from both sides and meet in the middle. */
+  const shut = (tl: gsap.core.Timeline) =>
+    tl.set(".doors .dlogo", { opacity: 0, scale: 0.4, rotation: -10 })
+      .fromTo(".doors .door.l", { x: 0, xPercent: -101 }, { xPercent: 0, duration: 0.5, ease: "power4.inOut" })
+      .fromTo(".doors .door.r", { x: 0, xPercent: 101 }, { xPercent: 0, duration: 0.5, ease: "power4.inOut" }, "<")
+      .to(".doors .seam", { opacity: 1, duration: 0.15 }, "-=.05");
+
+  /** The logo pops onto the closed doors, the bolt flashes and the logo gives a little shake. */
+  const pop = (tl: gsap.core.Timeline) =>
     tl.set(".doors .logo-bolt", { svgOrigin: "108 106", scale: 1, opacity: 1 })
-      .to(".doors .dlogo", { opacity: 1, scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2)" })
+      .to(".doors .dlogo", { opacity: 1, scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2.2)" })
       .to(".doors .logo-bolt", { keyframes: [{ scale: 1.15, opacity: 0.3, duration: 0.06 }, { opacity: 1, duration: 0.06 }, { opacity: 0.4, duration: 0.05 }, { opacity: 1, duration: 0.05 }] })
       .to(".doors .dflash", { opacity: 1, duration: 0.08 }, "<+.1")
-      .to(".doors .dflash", { opacity: 0, duration: 0.5 })
-      .to(".doors .logo-bolt", { scale: 1.45, duration: 0.3, ease: "power3.out" }, "<-.4")
+      .to(".doors .dflash", { opacity: 0, duration: 0.45 })
+      .to(".doors .logo-bolt", { scale: 1.4, duration: 0.25, ease: "power3.out" }, "<-.35")
       .to(".doors .dlogo", { keyframes: [{ x: -6, rotation: -3 }, { x: 5, rotation: 2.5 }, { x: -3, rotation: -1 }, { x: 0, rotation: 0 }], duration: 0.35 }, "<")
-      .to(".doors .logo-bolt", { scale: 1, duration: 0.25, ease: "power2.inOut" }, "+=.05")
-      .to(".doors .dlogo", { opacity: 0, scale: 0.8, duration: 0.25, ease: "power2.in" }, "+=.05")
-      .to(".doors .door.l", { xPercent: -101, duration: 0.7, ease: "expo.inOut" }, "-=.1")
-      .to(".doors .door.r", { xPercent: 101, duration: 0.7, ease: "expo.inOut" }, "<");
+      .to(".doors .logo-bolt", { scale: 1, duration: 0.2, ease: "power2.inOut" });
+
+  /** The reverse: logo pops out, then the doors slide apart to reveal the page. */
+  const reveal = () => {
+    if (safety.current) clearTimeout(safety.current);
+    gsap.timeline({ onComplete: () => { html().classList.remove("doors-on", "doors-first"); busy.current = false; } })
+      .to(".doors .dlogo", { scale: 0.4, opacity: 0, rotation: 10, duration: 0.3, ease: "back.in(2)" })
+      .to(".doors .seam", { opacity: 0, duration: 0.1 }, "-=.05")
+      .to(".doors .door.l", { xPercent: -101, duration: 0.65, ease: "expo.inOut" })
+      .to(".doors .door.r", { xPercent: 101, duration: 0.65, ease: "expo.inOut" }, "<");
+  };
+  const tryReveal = () => {
+    if (animDone.current && routeDone.current) { animDone.current = false; routeDone.current = false; reveal(); }
   };
 
-  const close = () =>
-    new Promise<void>((res) => {
-      html().classList.add("doors-on");
-      gsap.timeline({ onComplete: res })
-        .set(".doors .dlogo", { opacity: 0, scale: 0.55, rotation: -8 })
-        .fromTo(".doors .door.l", { xPercent: -101 }, { xPercent: 0, duration: 0.5, ease: "power4.inOut" })
-        .fromTo(".doors .door.r", { xPercent: 101 }, { xPercent: 0, duration: 0.5, ease: "power4.inOut" }, "<");
-    });
-
-  // First visit this session: the doors are already shut (set before paint), so flash and open.
+  // First visit this session: the doors start shut (set before paint), so pop the logo and open.
   useEffect(() => {
-    if (html().classList.contains("doors-first")) {
-      if (reduce()) { html().classList.remove("doors-first"); return; }
-      busy.current = true;
-      gsap.set(".doors .door.l, .doors .door.r", { xPercent: 0 });
-      html().classList.add("doors-on");
-      gsap.set(".doors .dlogo", { opacity: 0, scale: 0.55, rotation: -8 });
-      flashAndOpen();
-    }
+    if (!html().classList.contains("doors-first")) return;
+    if (reduce()) { html().classList.remove("doors-first"); return; }
+    busy.current = true;
+    html().classList.add("doors-on");
+    gsap.set(".doors .door.l, .doors .door.r", { x: 0, xPercent: 0 });
+    gsap.set(".doors .seam", { opacity: 1 });
+    gsap.set(".doors .dlogo", { opacity: 0, scale: 0.4, rotation: -10 });
+    pop(gsap.timeline({ delay: 0.15, onComplete: reveal }));
   }, []);
 
-  // Page changes: shut the doors, change page, then open.
+  // Page changes: doors shut, logo pops, then the new page loads behind them and the doors open.
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || reduce() || busy.current) return;
@@ -63,11 +74,19 @@ export function Doors() {
       e.preventDefault();
       e.stopPropagation();
       busy.current = true;
-      close().then(() => {
-        const safety = setTimeout(() => { waiting.current = null; flashAndOpen(); }, 5000);
-        waiting.current = () => { clearTimeout(safety); waiting.current = null; window.lenis?.scrollTo(0, { immediate: true }); window.scrollTo(0, 0); flashAndOpen(); };
+      animDone.current = false;
+      routeDone.current = false;
+      html().classList.add("doors-on");
+      router.prefetch(url.pathname + url.search);
+      const tl = gsap.timeline({ onComplete: () => { animDone.current = true; tryReveal(); } });
+      shut(tl);
+      // Load the new page only once the doors have met in the middle.
+      tl.add(() => {
+        waiting.current = () => { waiting.current = null; window.lenis?.scrollTo(0, { immediate: true }); window.scrollTo(0, 0); routeDone.current = true; tryReveal(); };
+        safety.current = setTimeout(() => { waiting.current = null; routeDone.current = true; animDone.current = true; tryReveal(); }, 6000);
         router.push(url.pathname + url.search + url.hash);
       });
+      pop(tl);
     };
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
@@ -79,6 +98,7 @@ export function Doors() {
     <div className="doors" aria-hidden="true">
       <div className="door l"><div className="grain" /></div>
       <div className="door r"><div className="grain" /></div>
+      <div className="seam" />
       <div className="dlogo"><LogoMark size={220} id="doors" /></div>
       <div className="dflash" />
     </div>
