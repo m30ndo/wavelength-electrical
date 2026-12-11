@@ -19,7 +19,7 @@ export default async function OurSystems({ searchParams }: { searchParams: Promi
   const shown = products.filter((p) => active.cats.includes(p.category));
   return (
     <>
-      <PageHero eyebrow="Our systems" title="Why we choose the kit on your quote" lead="Not the cheapest, not whatever's in stock: the equipment we trust on our customers' homes, and why." icon="battery" />
+      <PageHero eyebrow="Our systems" title="Why we choose the kit on your quote" lead="Not the cheapest, not whatever's in stock: the equipment we trust on our customers' homes, and why." icon="battery" crumbs={[{ href: "/our-systems", label: "Our systems" }]} chips={["Brands we trust", "Itemised on every quote", "Warranties explained"]} />
       <section className="band">
         <div className="wrap">
           <nav className="tabs" aria-label="Product categories">

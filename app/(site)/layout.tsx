@@ -12,8 +12,9 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   const [settings, services, towns] = await Promise.all([getSettings(), getServices(), getTowns()]);
   const nav = [
     ...services.slice(0, 4).map((s) => ({ href: `/${s.slug}`, label: NAV_LABELS[s.slug] ?? s.name, icon: s.icon })),
-    { href: "/our-systems", label: "Our systems", icon: "shield" },
     { href: "/team", label: "Team", icon: "team" },
+    { href: "/insights", label: "Insights", icon: "blog" },
+    { href: "/about", label: "About", icon: "home" },
   ];
   const b = settings.brand as Record<string, string>;
   const hex = (v: string | undefined, d: string) => (v && /^#[0-9a-f]{3,8}$/i.test(v) ? v : d);

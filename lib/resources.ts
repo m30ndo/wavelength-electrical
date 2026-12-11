@@ -124,7 +124,7 @@ export const RESOURCES: Resource[] = [
     defaults: { series: "explains", featured: true, published: true, sort: 10 },
   },
   {
-    key: "posts", table: "posts", label: "Knowledge Hub", singular: "article", icon: "blog", group: "Website",
+    key: "posts", table: "posts", label: "Insights", singular: "article", icon: "blog", group: "Website",
     order: { column: "updated_at", ascending: false }, list: ["title", "category", "status"], title: "title",
     fields: [
       { name: "title", label: "Title", type: "text", required: true, wide: true },

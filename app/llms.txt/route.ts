@@ -18,7 +18,7 @@ export async function GET() {
     ...services.map((x) => `- [${x.name}](${BASE}/${x.slug}): ${x.summary ?? ""}`),
     "",
     "## Guides",
-    ...posts.map((p) => `- [${p.title}](${BASE}/knowledge-hub/${p.slug}): ${p.excerpt ?? ""}`),
+    ...posts.map((p) => `- [${p.title}](${BASE}/insights/${p.slug}): ${p.excerpt ?? ""}`),
   ];
   return new Response(lines.join("\n"), { headers: { "content-type": "text/plain; charset=utf-8" } });
 }

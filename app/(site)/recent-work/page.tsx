@@ -8,7 +8,7 @@ export default async function RecentWork() {
   const [projects, videos] = await Promise.all([getProjects(), getVideos()]);
   return (
     <>
-      <PageHero eyebrow="Recent work" title="Fresh off the scaffold" lead="A live feed of the latest systems fitted by our own team, posted straight from site." icon="solar" />
+      <PageHero eyebrow="Recent work" title="Fresh off the scaffold" lead="A live feed of the latest systems fitted by our own team, posted straight from site." icon="solar" crumbs={[{ href: "/recent-work", label: "Recent work" }]} />
       <section className="band">
         <div className="wrap grid g3">{projects.map((p, i) => <ProjectCard key={p.id ?? i} p={p} />)}</div>
       </section>

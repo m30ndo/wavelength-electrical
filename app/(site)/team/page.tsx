@@ -9,7 +9,7 @@ export default async function TeamPage() {
   const team = await getTeam();
   return (
     <>
-      <PageHero eyebrow="The team" title="The people who'll turn up at your door" lead="Every survey and every install is done by our own team. No subcontractors, ever." icon="mascot" />
+      <PageHero eyebrow="The team" title="The people who'll turn up at your door" lead="Every survey and every install is done by our own team. No subcontractors, ever." icon="mascot" crumbs={[{ href: "/team", label: "Team" }]} chips={["In-house engineers", "MCS · RECC · NAPIT", "Fully insured"]} />
       <section className="band">
         <div className="wrap grid g4" style={{ gap: 36 }}>
           {team.map((m, i) => (

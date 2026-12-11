@@ -133,8 +133,10 @@ export function TechTile({ href, icon, name, text, tag, feature }: { href: strin
   );
 }
 
-/** Minimal markdown: ## headings, **bold**, - lists, paragraphs. */
-export function Markdown({ text }: { text?: string | null }) {
+export const slugify = (s: string) => s.toLowerCase().replace(/\*\*/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+/** Minimal markdown: ## headings, **bold**, - lists, 1. lists, *italic* lines, links, paragraphs. */
+export function Markdown({ text, className = "" }: { text?: string | null; className?: string }) {
   if (!text) return null;
   const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const inline = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\[(.+?)\]\((https?:\/\/[^)\s]+|\/[^)\s]*)\)/g, '<a href="$2">$1</a>');
@@ -143,10 +145,12 @@ export function Markdown({ text }: { text?: string | null }) {
     .map((block) => {
       const lines = block.split("\n");
       if (lines.every((l) => /^\s*-\s+/.test(l))) return `<ul>${lines.map((l) => `<li>${inline(l.replace(/^\s*-\s+/, ""))}</li>`).join("")}</ul>`;
+      if (lines.every((l) => /^\s*\d+\.\s+/.test(l))) return `<ol>${lines.map((l) => `<li>${inline(l.replace(/^\s*\d+\.\s+/, ""))}</li>`).join("")}</ol>`;
+      if (lines.length === 1 && /^\*[^*].*\*$/.test(lines[0].trim())) return `<p class="note">${inline(lines[0].trim().slice(1, -1))}</p>`;
       return lines
-        .map((l) => (l.startsWith("## ") ? `<h2>${inline(l.slice(3))}</h2>` : l.startsWith("### ") ? `<h3>${inline(l.slice(4))}</h3>` : l.trim() ? `<p>${inline(l)}</p>` : ""))
+        .map((l) => (l.startsWith("## ") ? `<h2 id="${slugify(l.slice(3))}">${inline(l.slice(3))}</h2>` : l.startsWith("### ") ? `<h3>${inline(l.slice(4))}</h3>` : l.trim() ? `<p>${inline(l)}</p>` : ""))
         .join("");
     })
     .join("");
-  return <div className="prose" dangerouslySetInnerHTML={{ __html: html }} />;
+  return <div className={`prose ${className}`} dangerouslySetInnerHTML={{ __html: html }} />;
 }

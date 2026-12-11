@@ -20,7 +20,7 @@ export function Header({ phone, rating, nav }: { phone: string; rating: { label:
     return () => document.removeEventListener("keydown", esc);
   }, [open]);
 
-  const all = [...nav, { href: "/about", label: "About us", icon: "home" }, { href: "/knowledge-hub", label: "Knowledge Hub", icon: "blog" }, { href: "/contact", label: "Contact", icon: "phone" }];
+  const all = [...nav.slice(0, 4), { href: "/our-systems", label: "Our systems", icon: "shield" }, ...nav.slice(4), { href: "/recent-work", label: "Recent work", icon: "home" }, { href: "/contact", label: "Contact", icon: "phone" }];
 
   return (
     <>
@@ -41,7 +41,7 @@ export function Header({ phone, rating, nav }: { phone: string; rating: { label:
           </Link>
           <nav className="nav" aria-label="Main">
             {nav.map((n) => (
-              <Link key={n.href} href={n.href} aria-current={path === n.href ? "page" : undefined}>{n.label}</Link>
+              <Link key={n.href} href={n.href} aria-current={path === n.href || path.startsWith(n.href + "/") ? "page" : undefined}>{n.icon && <Icon name={n.icon} size={22} variant="bare" />}{n.label}</Link>
             ))}
             <Link href="/find" className="btn btn-volt btn-sm" style={{ marginLeft: 8 }}>Free quote</Link>
           </nav>

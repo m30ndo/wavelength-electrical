@@ -17,7 +17,7 @@ export default async function TownPage({ params }: { params: Promise<{ town: str
   const local = projects.filter((p) => p.town?.toLowerCase() === t.name.toLowerCase());
   return (
     <>
-      <PageHero eyebrow={`Serving ${t.name}`} title={`Solar panels and batteries in ${t.name}`} lead={t.intro} icon="solar" />
+      <PageHero eyebrow={`Serving ${t.name}`} title={`Solar panels and batteries in ${t.name}`} lead={t.intro} icon="solar" crumbs={[{ href: `/areas/${t.slug}`, label: t.name }]} chips={["Local, Lancing-based team", "Free surveys", "MCS certified"]} />
       <section className="band">
         <div className="wrap grid g2" style={{ gap: 48, alignItems: "start" }}>
           <div style={{ display: "grid", gap: 16 }}>

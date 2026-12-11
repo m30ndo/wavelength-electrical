@@ -45,7 +45,7 @@ export function Footer({ settings, services, towns }: { settings: Settings; serv
               <li><Link href="/about">About us</Link></li>
               <li><Link href="/team">The team</Link></li>
               <li><Link href="/recent-work">Recent work</Link></li>
-              <li><Link href="/knowledge-hub">Knowledge Hub</Link></li>
+              <li><Link href="/insights">Insights</Link></li>
               <li><Link href="/contact">Contact</Link></li>
               {s.instagram && <li><a href={s.instagram}>Instagram</a></li>}
               {s.facebook && <li><a href={s.facebook}>Facebook</a></li>}

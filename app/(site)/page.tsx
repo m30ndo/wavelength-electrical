@@ -165,14 +165,14 @@ export default async function Home() {
           <div className="wrap">
             <div className="section-head">
               <div style={{ display: "grid", gap: 12 }}>
-                <span className="eyebrow">Knowledge Hub</span>
-                <h2>Solar questions, honestly answered.</h2>
+                <span className="eyebrow">Insights</span>
+                <h2>Going electric, honestly explained.</h2>
               </div>
-              <Link href="/knowledge-hub" className="btn btn-outline btn-sm">All guides →</Link>
+              <Link href="/insights" className="btn btn-outline btn-sm">All insights →</Link>
             </div>
             <div className="grid g3">
               {posts.slice(0, 3).map((p) => (
-                <Link key={p.slug} href={`/knowledge-hub/${p.slug}`} className="card" style={{ padding: 0, overflow: "hidden", textDecoration: "none", color: "inherit" }}>
+                <Link key={p.slug} href={`/insights/${p.slug}`} className="card" style={{ padding: 0, overflow: "hidden", textDecoration: "none", color: "inherit" }}>
                   {p.cover_url && <img src={p.cover_url} alt="" style={{ width: "100%", aspectRatio: "16/10", objectFit: "cover" }} loading="lazy" />}
                   <div style={{ padding: 24, display: "grid", gap: 8 }}>
                     <span className="eyebrow">{p.category}</span>

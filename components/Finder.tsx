@@ -198,7 +198,7 @@ export function Finder({ initialPostcode, initialTech, settings, phone }: { init
           {!hasSupabase && <p style={{ fontSize: 13, color: "#a33" }}>Demo mode: this enquiry was not saved because the site isn't connected to Supabase.</p>}
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap", justifyContent: "center", marginTop: 8 }}>
             <Link href="/our-systems" className="btn btn-royal">See the kit we fit</Link>
-            <Link href="/knowledge-hub" className="btn btn-outline">Read our guides</Link>
+            <Link href="/insights" className="btn btn-outline">Read our guides</Link>
           </div>
         </div>
       </div>
