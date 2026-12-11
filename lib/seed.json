@@ -1,0 +1,570 @@
+{
+ "settings": {
+  "company": {
+   "name": "Wavelength Electrical",
+   "legal": "Wavelength Contractors Ltd",
+   "vat": "347872754",
+   "phone": "01903 366473",
+   "email": "",
+   "address": "Unit 5, Winston Business Centre, 43 Chartwell Road, Lancing BN15 8TU",
+   "areas": "Lancing, Worthing, Shoreham, Brighton & Hove and across West Sussex"
+  },
+  "brand": {
+   "navy": "#0B1F3F",
+   "royal": "#0032A1",
+   "bright": "#2B7DE1",
+   "volt": "#F8EC62",
+   "mist": "#DDE4EC"
+  },
+  "social": {
+   "instagram": "https://www.instagram.com/wavelength_electrical/",
+   "threads": "https://www.threads.com/@wavelength_electrical",
+   "facebook": "",
+   "google": ""
+  },
+  "home": {
+   "eyebrow": "Sussex solar specialists",
+   "title": "Make your own power. Keep more of your money.",
+   "highlight": "Keep more of your money.",
+   "subtitle": "Solar panels, home batteries, EV chargers and heat pumps, designed and fitted by our own engineers from our base in Lancing. No subcontractors, ever.",
+   "finder_title": "Find the right energy tech for your home",
+   "finder_sub": "Enter your postcode and we'll take it from there."
+  },
+  "trust": [
+   {
+    "icon": "shield",
+    "big": "MCS",
+    "small": "certified installer"
+   },
+   {
+    "icon": "star",
+    "big": "Excellent",
+    "small": "on Google, 13 reviews"
+   },
+   {
+    "icon": "team",
+    "big": "In-house",
+    "small": "engineers, no subcontractors"
+   },
+   {
+    "icon": "pin",
+    "big": "Lancing",
+    "small": "based, Sussex wide"
+   }
+  ],
+  "accreditations": [
+   "MCS",
+   "RECC",
+   "NAPIT",
+   "Fully insured"
+  ],
+  "finder": {
+   "show_prices": false,
+   "note": "Every recommendation is checked at a free survey before you get a fixed, itemised quote.",
+   "sizes": {
+    "1": 3.2,
+    "2": 3.6,
+    "3": 4.4,
+    "4": 5.2,
+    "5": 6.0
+   },
+   "battery_kwh": {
+    "1": 5,
+    "2": 5,
+    "3": 10,
+    "4": 10,
+    "5": 13.5
+   },
+   "prices": {
+    "solar_from": 0,
+    "battery_from": 0,
+    "ev_from": 0
+   }
+  },
+  "google_rating": {
+   "label": "Excellent",
+   "count": 13
+  },
+  "about": {
+   "title": "Renewables aren't just our job. They're what we love.",
+   "lead": "A Lancing team of engineers who genuinely care about renewables, and fit every system as if it were on our own roof.",
+   "story": "[Owner's story: why renewables, how Wavelength started, and why it's gone the direction it has. Written in your own words in the Hub.]",
+   "values": [
+    "Our own engineers, never subcontractors",
+    "Kit we'd fit on our own homes",
+    "Honest advice, even if it means a smaller job",
+    "Tidy work and clear handovers"
+   ],
+   "video_url": ""
+  }
+ },
+ "services": [
+  {
+   "slug": "solar-panels",
+   "name": "Solar panels",
+   "icon": "solar",
+   "tagline": "Our speciality",
+   "featured": true,
+   "sort": 1,
+   "summary": "Generate your own clean electricity and cut your bills for decades, with a system designed around your roof and your usage.",
+   "hero_title": "Solar panels for Sussex homes, fitted by our own team",
+   "body": "Every solar system we fit starts with a proper look at your home: the roof, the shading, how much electricity you use and when. From there we design an array that fits your roof and your budget, and show you the projected savings before you commit.\n\nWe fit on-roof, in-roof and flat-roof systems, and we only use panels and inverters we'd put on our own houses. Once it's switched on, we register it for you so you can be paid for the power you export through the Smart Export Guarantee.",
+   "benefits": [
+    "Designed around your roof and how you use energy",
+    "On-roof, in-roof and flat-roof options",
+    "MCS certified, so you can earn from exported power",
+    "Projected savings shown before you commit",
+    "Our own engineers from survey to switch-on"
+   ],
+   "faqs": [
+    {
+     "q": "Do I need planning permission?",
+     "a": "Most homes don't: domestic solar is usually permitted development. Listed buildings, conservation areas and flat roofs can have extra rules, and we check this at your survey."
+    },
+    {
+     "q": "Will solar work on an east or west facing roof?",
+     "a": "Yes. South is best, but east and west roofs still generate well and often match morning and evening use. We model your roof before quoting."
+    },
+    {
+     "q": "How long does an install take?",
+     "a": "Most homes are done in one to two days once the scaffold is up."
+    }
+   ],
+   "seo_title": "Solar Panel Installers in Sussex | Wavelength Electrical",
+   "seo_description": "MCS certified solar panel installation across Sussex by our own in-house engineers. Free survey and itemised quote."
+  },
+  {
+   "slug": "battery-storage",
+   "name": "Home batteries",
+   "icon": "battery",
+   "tagline": "Use your solar after dark",
+   "sort": 2,
+   "summary": "Store the solar power you don't use during the day, charge up on cheaper overnight rates and keep the lights on in a power cut.",
+   "hero_title": "Home battery storage, sized for how you live",
+   "body": "Solar produces most at midday, but most homes use most of their power in the evening. A battery bridges that gap, and with the right tariff it can also charge from the grid overnight when electricity is cheapest.\n\nWe can add a battery to a new solar system or to panels you already have, and many of our systems can be set up to keep key circuits running during a power cut.",
+   "benefits": [
+    "Use more of your own solar power",
+    "Charge on cheaper overnight tariffs",
+    "Backup power options for power cuts",
+    "Can be added to existing solar"
+   ],
+   "faqs": [
+    {
+     "q": "Can I add a battery to my existing solar panels?",
+     "a": "In most cases, yes. We check your inverter and wiring at the survey and recommend the simplest way to add storage."
+    },
+    {
+     "q": "What happens in a power cut?",
+     "a": "It depends on the system. Some batteries can power chosen circuits or the whole home during an outage; we'll explain the options for yours."
+    }
+   ]
+  },
+  {
+   "slug": "ev-charging",
+   "name": "EV chargers",
+   "icon": "ev",
+   "tagline": "Charge at home, for less",
+   "sort": 3,
+   "summary": "A smart home charger that fills your car on the cheapest electricity, or straight from your own solar.",
+   "hero_title": "Smart EV chargers, fitted properly",
+   "body": "We fit smart chargers from brands we trust, set them up on your Wi-Fi and show you how to schedule charging for the cheapest times. If you have solar, many chargers can top up your car using surplus solar power.",
+   "benefits": [
+    "Charge on off-peak tariffs automatically",
+    "Solar-matched charging options",
+    "Tidy, safe installs to current regulations",
+    "Help choosing the right charger for your car"
+   ],
+   "faqs": [
+    {
+     "q": "Do I need off-street parking?",
+     "a": "For a standard home charger, yes. Talk to us if your situation is unusual and we'll advise what's possible."
+    }
+   ]
+  },
+  {
+   "slug": "heat-pumps",
+   "name": "Heat pumps",
+   "icon": "heatpump",
+   "tagline": "Low-carbon heating",
+   "sort": 4,
+   "summary": "Replace your boiler with efficient electric heating, working alongside partners for the full design.",
+   "hero_title": "Heat pumps, done properly",
+   "body": "Heat pumps work best when the whole system is designed for them. We handle the electrical side and work with specialist partners on design and installation, so you get one joined-up job.",
+   "benefits": [
+    "Efficient, low-carbon heating",
+    "Works well alongside solar and batteries",
+    "Grant support may be available"
+   ]
+  },
+  {
+   "slug": "electrical",
+   "name": "Electrical work",
+   "icon": "bulb",
+   "tagline": "Everything electrical",
+   "sort": 5,
+   "summary": "Rewires, consumer units, lighting, smart heating controls and testing, by qualified in-house electricians.",
+   "hero_title": "Everyday electrical work, done right",
+   "body": "Alongside renewables we're a full electrical contractor. From a new consumer unit to a full rewire, lighting design or an electrical safety certificate, the same careful team does the work.",
+   "benefits": [
+    "Consumer unit upgrades",
+    "Full and partial rewires",
+    "Lighting and smart heating",
+    "Testing and certificates"
+   ]
+  }
+ ],
+ "products": [
+  {
+   "category": "solar_panel",
+   "brand": "DMEGC",
+   "model": "All-black solar panels",
+   "for_you": "A smart, all-black look on the roof with reliable output.",
+   "why_we_fit": "Consistent quality and a range that suits most UK roofs.",
+   "warranty": "Ask us for current product and performance warranties",
+   "sort": 1
+  },
+  {
+   "category": "inverter",
+   "brand": "SolarEdge",
+   "model": "Inverters and optimisers",
+   "for_you": "Panel-by-panel monitoring and good performance where there's partial shade.",
+   "why_we_fit": "Detailed monitoring helps us spot and fix issues quickly.",
+   "warranty": "Ask us for current warranty terms",
+   "sort": 2
+  },
+  {
+   "category": "mounting",
+   "brand": "On-roof",
+   "model": "Rails fixed above the tiles",
+   "for_you": "The most common and cost-effective option for pitched roofs.",
+   "why_we_fit": "Quick to fit and easy to maintain.",
+   "sort": 3
+  },
+  {
+   "category": "mounting",
+   "brand": "In-roof",
+   "model": "Integrated, replaces tiles",
+   "for_you": "A flush, built-in look, popular on new roofs and renovations.",
+   "why_we_fit": "Neat finish and weathertight when fitted correctly.",
+   "sort": 4
+  },
+  {
+   "category": "mounting",
+   "brand": "Flat roof",
+   "model": "Angled frames",
+   "for_you": "Turns a flat roof or garage into a solar array.",
+   "why_we_fit": "Ballasted systems avoid drilling through the roof where possible.",
+   "sort": 5
+  },
+  {
+   "category": "battery",
+   "brand": "Sigenergy",
+   "model": "Battery and inverter system",
+   "for_you": "A modular battery that can grow with your needs.",
+   "why_we_fit": "An all-in-one system that's neat to install and simple to monitor.",
+   "sort": 6
+  },
+  {
+   "category": "battery",
+   "brand": "Tesla",
+   "model": "Powerwall",
+   "for_you": "A well-known home battery with a polished app.",
+   "why_we_fit": "Proven and familiar to customers.",
+   "sort": 7
+  },
+  {
+   "category": "ev_charger",
+   "brand": "Hypervolt",
+   "model": "Home charger",
+   "for_you": "Smart scheduling and a compact design.",
+   "why_we_fit": "Reliable and straightforward to set up.",
+   "sort": 8
+  },
+  {
+   "category": "ev_charger",
+   "brand": "Ohme",
+   "model": "Home charger",
+   "for_you": "Works closely with smart tariffs to charge at the cheapest times.",
+   "why_we_fit": "Strong tariff integration.",
+   "sort": 9
+  },
+  {
+   "category": "ev_charger",
+   "brand": "myenergi",
+   "model": "zappi",
+   "for_you": "Can charge your car from surplus solar.",
+   "why_we_fit": "A great match for homes with solar.",
+   "sort": 10
+  }
+ ],
+ "team_members": [
+  {
+   "name": "[Owner name]",
+   "role": "Founder and lead engineer",
+   "bio": "Add a few lines about why renewables matter to you and how Wavelength started.",
+   "sort": 1
+  },
+  {
+   "name": "[Team member]",
+   "role": "Solar installer",
+   "bio": "One line about this team member.",
+   "sort": 2
+  },
+  {
+   "name": "[Team member]",
+   "role": "Electrician",
+   "bio": "One line about this team member.",
+   "sort": 3
+  },
+  {
+   "name": "[Team member]",
+   "role": "Office and surveys",
+   "bio": "One line about this team member.",
+   "sort": 4
+  }
+ ],
+ "projects": [
+  {
+   "title": "Solar and battery install",
+   "town": "Worthing",
+   "service_slug": "solar-panels",
+   "system": "Solar + battery",
+   "summary": "An all-black array with battery storage, fitted by our own team.",
+   "photos": [
+    "/seed/drone6.jpg"
+   ]
+  },
+  {
+   "title": "Battery in a weatherproof cabinet",
+   "town": "Sussex",
+   "service_slug": "battery-storage",
+   "system": "Battery storage",
+   "summary": "A neat outdoor cabinet keeping the battery protected and out of the way.",
+   "photos": [
+    "/seed/cabinet.jpg"
+   ]
+  },
+  {
+   "title": "Roof-top array",
+   "town": "Sussex",
+   "service_slug": "solar-panels",
+   "system": "Solar PV",
+   "summary": "Panels across two roof faces to catch morning and afternoon sun.",
+   "photos": [
+    "/seed/drone.jpg"
+   ]
+  },
+  {
+   "title": "Sigenergy battery system",
+   "town": "Sussex",
+   "service_slug": "battery-storage",
+   "system": "Battery + inverter",
+   "summary": "A modular battery with room to expand later.",
+   "photos": [
+    "/seed/battery.jpg"
+   ]
+  }
+ ],
+ "videos": [
+  {
+   "title": "Which battery option is right for you?",
+   "series": "explains",
+   "cover_url": "/seed/talk.jpg",
+   "service_slug": "battery-storage",
+   "sort": 1,
+   "url": "https://www.instagram.com/reel/DfDJX3Hu2eM/"
+  },
+  {
+   "title": "What happens in a power cut?",
+   "series": "explains",
+   "cover_url": "/seed/powercut.jpg",
+   "service_slug": "battery-storage",
+   "sort": 2,
+   "url": "https://www.instagram.com/reel/DeciH40OafH/"
+  },
+  {
+   "title": "Solar install from the air",
+   "series": "air",
+   "cover_url": "/seed/drone.jpg",
+   "service_slug": "solar-panels",
+   "sort": 3,
+   "url": "https://www.instagram.com/reel/DdJyleloxDQ/"
+  },
+  {
+   "title": "Battery fitted in a weatherproof cabinet",
+   "series": "install",
+   "cover_url": "/seed/cabinet.jpg",
+   "service_slug": "battery-storage",
+   "sort": 4,
+   "url": "https://www.instagram.com/reel/Cs4b1HrInuz/"
+  },
+  {
+   "title": "On the road with the team",
+   "series": "team",
+   "cover_url": "/seed/van-side.jpg",
+   "sort": 5,
+   "url": "https://www.instagram.com/reel/Dfp0AtiurEw/"
+  }
+ ],
+ "towns": [
+  {
+   "slug": "lancing",
+   "name": "Lancing",
+   "intro": "Solar panels, batteries and EV chargers for homes in Lancing, designed and fitted by our in-house team from Lancing.",
+   "sort": 0
+  },
+  {
+   "slug": "worthing",
+   "name": "Worthing",
+   "intro": "Solar panels, batteries and EV chargers for homes in Worthing, designed and fitted by our in-house team from Lancing.",
+   "sort": 1
+  },
+  {
+   "slug": "shoreham-by-sea",
+   "name": "Shoreham-by-Sea",
+   "intro": "Solar panels, batteries and EV chargers for homes in Shoreham-by-Sea, designed and fitted by our in-house team from Lancing.",
+   "sort": 2
+  },
+  {
+   "slug": "brighton-and-hove",
+   "name": "Brighton & Hove",
+   "intro": "Solar panels, batteries and EV chargers for homes in Brighton & Hove, designed and fitted by our in-house team from Lancing.",
+   "sort": 3
+  },
+  {
+   "slug": "littlehampton",
+   "name": "Littlehampton",
+   "intro": "Solar panels, batteries and EV chargers for homes in Littlehampton, designed and fitted by our in-house team from Lancing.",
+   "sort": 4
+  },
+  {
+   "slug": "steyning",
+   "name": "Steyning",
+   "intro": "Solar panels, batteries and EV chargers for homes in Steyning, designed and fitted by our in-house team from Lancing.",
+   "sort": 5
+  },
+  {
+   "slug": "horsham",
+   "name": "Horsham",
+   "intro": "Solar panels, batteries and EV chargers for homes in Horsham, designed and fitted by our in-house team from Lancing.",
+   "sort": 6
+  }
+ ],
+ "faqs": [
+  {
+   "question": "Is solar worth it in Sussex?",
+   "answer": "For most homes with a suitable roof, yes. Sussex is one of the sunnier parts of the UK. We show projected savings for your home before you decide.",
+   "topic": "solar",
+   "sort": 1
+  },
+  {
+   "question": "Do you use subcontractors?",
+   "answer": "No. Every survey and install is done by our own engineers.",
+   "topic": "general",
+   "sort": 2
+  },
+  {
+   "question": "How much does a survey cost?",
+   "answer": "Nothing. Surveys and quotes are free, and the quote is itemised so you can see exactly what you're paying for.",
+   "topic": "general",
+   "sort": 3
+  },
+  {
+   "question": "Can you add a battery to panels I already have?",
+   "answer": "Usually, yes. We check your existing system at the survey.",
+   "topic": "battery",
+   "sort": 4
+  }
+ ],
+ "posts": [
+  {
+   "slug": "on-roof-vs-in-roof-solar",
+   "title": "On-roof vs in-roof solar: which suits your home?",
+   "category": "Solar",
+   "excerpt": "Two ways to mount panels on a pitched roof, and how to choose.",
+   "author": "Wavelength team",
+   "status": "published",
+   "cover_url": "/seed/drone.jpg",
+   "body": "**The short answer:** on-roof is the most common and usually the most cost-effective. In-roof sits flush and looks built-in, which makes it popular on new roofs and renovations.\n\n## On-roof\nRails are fixed to the roof structure and the panels sit just above the tiles. It suits most existing roofs and is quick to fit.\n\n## In-roof\nThe panels replace a section of tiles and sit flush with the roof. It's a neat finish and works especially well when the roof is being re-covered anyway.\n\n## Which is right for you?\nIt depends on your roof, your budget and the look you want. We'll talk you through both at your free survey."
+  },
+  {
+   "slug": "do-i-need-a-battery-with-solar",
+   "title": "Do I need a battery with my solar panels?",
+   "category": "Batteries",
+   "excerpt": "Why solar and evening energy use don't line up, and how a battery helps.",
+   "author": "Wavelength team",
+   "status": "published",
+   "cover_url": "/seed/talk.jpg",
+   "body": "**The short answer:** you don't need one, but most homes get more value from solar with one.\n\nSolar panels make most of their power around midday, while most households use most of their electricity in the morning and evening. Without a battery, surplus daytime power is exported to the grid. With a battery, you store it and use it later.\n\nA battery can also charge from the grid overnight on a cheaper tariff, and some systems can keep chosen circuits running in a power cut. We'll show you both options side by side at your survey."
+  },
+  {
+   "slug": "what-happens-in-a-power-cut",
+   "title": "What happens to my solar and battery in a power cut?",
+   "category": "Batteries",
+   "excerpt": "Why some systems keep working and others switch off.",
+   "author": "Wavelength team",
+   "status": "published",
+   "cover_url": "/seed/powercut.jpg",
+   "body": "**The short answer:** standard solar switches off in a power cut for safety. A battery with backup capability can keep chosen circuits, or the whole home, running.\n\nWhen the grid goes down, grid-connected inverters must stop exporting so engineers working on the lines are safe. Systems designed for backup isolate your home from the grid and keep supplying it from the battery.\n\nIf backup matters to you, tell us at the survey and we'll design for it."
+  }
+ ],
+ "price_items": [
+  {
+   "category": "Solar",
+   "name": "Solar panel (supply and fit)",
+   "unit": "each",
+   "unit_price": 0,
+   "vat_rate": 0,
+   "sort": 1
+  },
+  {
+   "category": "Solar",
+   "name": "Inverter",
+   "unit": "each",
+   "unit_price": 0,
+   "vat_rate": 0,
+   "sort": 2
+  },
+  {
+   "category": "Solar",
+   "name": "Scaffolding",
+   "unit": "job",
+   "unit_price": 0,
+   "vat_rate": 0,
+   "sort": 3
+  },
+  {
+   "category": "Battery",
+   "name": "Home battery",
+   "unit": "each",
+   "unit_price": 0,
+   "vat_rate": 0,
+   "sort": 4
+  },
+  {
+   "category": "EV",
+   "name": "Smart EV charger installed",
+   "unit": "each",
+   "unit_price": 0,
+   "vat_rate": 20,
+   "sort": 5
+  },
+  {
+   "category": "Electrical",
+   "name": "Consumer unit upgrade",
+   "unit": "each",
+   "unit_price": 0,
+   "vat_rate": 20,
+   "sort": 6
+  },
+  {
+   "category": "Labour",
+   "name": "Electrician",
+   "unit": "hour",
+   "unit_price": 0,
+   "vat_rate": 20,
+   "sort": 7
+  }
+ ],
+ "reviews": []
+}

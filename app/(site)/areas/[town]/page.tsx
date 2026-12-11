@@ -1,0 +1,51 @@
+import { notFound } from "next/navigation";
+import { getProjects, getServices, getTown, getTowns } from "@/lib/data";
+import { PageHero } from "@/components/PageHero";
+import { CtaBand, Markdown, ProjectCard, TechTile } from "@/components/Blocks";
+import { PostcodeStart } from "@/components/PostcodeStart";
+import Link from "next/link";
+
+export async function generateMetadata({ params }: { params: Promise<{ town: string }> }) {
+  const t = await getTown((await params).town);
+  return t ? { title: `Solar panels in ${t.name}`, description: t.intro } : {};
+}
+
+export default async function TownPage({ params }: { params: Promise<{ town: string }> }) {
+  const { town } = await params;
+  const [t, services, projects, towns] = await Promise.all([getTown(town), getServices(), getProjects(), getTowns()]);
+  if (!t) notFound();
+  const local = projects.filter((p) => p.town?.toLowerCase() === t.name.toLowerCase());
+  return (
+    <>
+      <PageHero eyebrow={`Serving ${t.name}`} title={`Solar panels and batteries in ${t.name}`} lead={t.intro} icon="solar" />
+      <section className="band">
+        <div className="wrap grid g2" style={{ gap: 48, alignItems: "start" }}>
+          <div style={{ display: "grid", gap: 16 }}>
+            {t.body ? <Markdown text={t.body} /> : <p className="lead">We're a short drive away in Lancing, so surveys, installs and aftercare in {t.name} are all handled by our own team.</p>}
+          </div>
+          <div className="card soft" style={{ background: "var(--royal)", borderColor: "var(--royal)" }}>
+            <PostcodeStart label={`Check your ${t.name} home`} tech="solar" />
+          </div>
+        </div>
+      </section>
+      <section className="band soft">
+        <div className="wrap grid g5">{services.map((s) => <TechTile key={s.slug} href={`/${s.slug}`} icon={s.icon} name={s.name} text={s.tagline} feature={s.featured} />)}</div>
+      </section>
+      {local.length > 0 && (
+        <section className="band">
+          <div className="wrap">
+            <h2 style={{ marginBottom: 24 }}>Recent installs in {t.name}</h2>
+            <div className="grid g3">{local.map((p, i) => <ProjectCard key={p.id ?? i} p={p} />)}</div>
+          </div>
+        </section>
+      )}
+      <section className="band" style={{ paddingTop: 0 }}>
+        <div className="wrap" style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+          <span className="eyebrow" style={{ width: "100%" }}>Nearby</span>
+          {towns.filter((x) => x.slug !== t.slug).map((x) => <Link key={x.slug} className="btn btn-line btn-sm" href={`/areas/${x.slug}`}>{x.name}</Link>)}
+        </div>
+      </section>
+      <CtaBand />
+    </>
+  );
+}
