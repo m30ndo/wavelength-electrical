@@ -9,7 +9,7 @@ export type Service = {
   image_url?: string | null; featured?: boolean; sort?: number; seo_title?: string | null; seo_description?: string | null;
 };
 export type Product = {
-  id?: string; category: string; brand: string; model?: string; image_url?: string | null;
+  id?: string; category: string; brand: string; model?: string; image_url?: string | null; logo_url?: string | null;
   for_you?: string; why_we_fit?: string; warranty?: string | null; sort?: number;
 };
 export type TeamMember = { id?: string; name: string; role?: string; bio?: string; photo_url?: string | null; qualifications?: string | null; sort?: number };

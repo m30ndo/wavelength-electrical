@@ -1,3 +1,4 @@
+import BrandLogo from "@/components/BrandLogo";
 import Link from "next/link";
 import { getProducts, CATEGORY_LABELS } from "@/lib/data";
 import { PageHero } from "@/components/PageHero";
@@ -37,6 +38,7 @@ export default async function OurSystems({ searchParams }: { searchParams: Promi
                 <article key={p.id ?? i} className="card" style={{ display: "grid", gap: 14 }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "start", gap: 12 }}>
                     <div>
+                      <BrandLogo brand={p.brand} url={p.logo_url} />
                       <span className="eyebrow">{CATEGORY_LABELS[p.category]}</span>
                       <h3 style={{ fontSize: 24, marginTop: 6 }}>{p.brand}</h3>
                       <span className="muted">{p.model}</span>

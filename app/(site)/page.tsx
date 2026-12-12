@@ -18,6 +18,7 @@ export default async function Home() {
     getSettings(), getServices(), getVideos(), getProjects(), getReviews(), getPosts(), getFaqs(), getProducts(),
   ]);
   const brands = Array.from(new Set([...products.filter((p) => p.category !== "mounting").map((p) => p.brand).filter(Boolean), "SolarEdge", "Tesla", "Sigenergy", "Hypervolt", "Ohme", "myenergi"]));
+  const logos: Record<string, string | null | undefined> = Object.fromEntries(products.filter((p) => p.logo_url).map((p) => [p.brand, p.logo_url]));
   const marquee = [...brands, ...(settings.accreditations as string[]).map((a) => (a === "Fully insured" ? a : `${a} certified`))];
   const h = settings.home;
   const [before, after] = h.title.includes(h.highlight) ? [h.title.replace(h.highlight, ""), h.highlight] : [h.title, ""];
@@ -59,7 +60,7 @@ export default async function Home() {
 
       <div className="marq" aria-label={`Brands and accreditations: ${marquee.join(", ")}`}>
         <div aria-hidden="true">
-          {[...marquee, ...marquee].map((b, i) => <span key={i}>{b}</span>)}
+          {[...marquee, ...marquee].map((b, i) => logos[b] ? <span key={i} className="mq-wrap"><i className="mq-logo"><img src={logos[b]!} alt={`${b} logo`} /></i></span> : <span key={i}>{b}</span>)}
         </div>
       </div>
 

@@ -71,6 +71,7 @@ export const RESOURCES: Resource[] = [
       { name: "for_you", label: "For you (customer benefit)", type: "textarea", wide: true },
       { name: "why_we_fit", label: "Why we fit it", type: "textarea", wide: true },
       { name: "warranty", label: "Warranty", type: "text", wide: true },
+      { name: "logo_url", label: "Brand logo (SVG or transparent PNG)", type: "image" },
       { name: "image_url", label: "Product photo", type: "image" },
       { name: "preferred", label: "Preferred", type: "boolean" },
       { name: "sort", label: "Order", type: "number" },

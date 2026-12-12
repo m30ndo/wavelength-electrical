@@ -925,3 +925,12 @@ html { scroll-padding-top: 90px; }
 .ahero-media .icover { border-radius: inherit; }
 .icover.flip .icover-main { top: 20%; }
 .atag { border: 1.5px solid rgba(255,255,255,.35); }
+
+/* Brand logos on kit cards + marquee */
+.brand-logo { display: flex; align-items: center; justify-content: flex-start; height: 52px; margin-bottom: 12px; }
+.brand-logo img { height: 40px; max-width: 170px; width: auto; object-fit: contain; display: block; }
+.brand-logo.sm { height: 34px; } .brand-logo.sm img { height: 26px; max-width: 110px; }
+.marq .mq-logo::after { content: none; }
+.marq .mq-logo { display: inline-flex; align-items: center; background: #fff; border: 2px solid var(--navy); border-radius: 12px; padding: 4px 14px; height: 1.6em; vertical-align: middle; }
+.marq .mq-logo img { height: 24px; width: auto; max-width: 120px; object-fit: contain; display: block; }
+.kit-top .pill, .card .pill { flex-shrink: 0; }

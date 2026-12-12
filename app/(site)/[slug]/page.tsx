@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import BrandLogo from "@/components/BrandLogo";
 import Link from "next/link";
 import { getPosts, getProducts, getProjects, getService, getServices, getVideos, CATEGORY_LABELS } from "@/lib/data";
 import { PageHero } from "@/components/PageHero";
@@ -112,6 +113,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 <article key={p.id ?? i} className="kit-card rv">
                   <div className="kit-top">
                     <div>
+                      <BrandLogo brand={p.brand} url={p.logo_url} />
                       <span className="eyebrow">{CATEGORY_LABELS[p.category]}</span>
                       <h3>{p.brand}</h3>
                       {p.model && <span className="muted">{p.model}</span>}
