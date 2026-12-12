@@ -86,7 +86,7 @@ export function Header({ phone, rating, nav }: { phone: string; rating: { label:
             {services.map((n, i) => {
               const Art = (n.icon && CHARACTER_FOR[n.icon]) || SunPanel;
               return (
-                <Link key={n.href} href={n.href} className={`mm-tile t${i}`} style={{ transitionDelay: open ? `${0.2 + i * 0.06}s` : "0s" }} tabIndex={tab} aria-current={path === n.href ? "page" : undefined}>
+                <Link key={n.href} href={n.href} className={`mm-tile mt${i}`} style={{ transitionDelay: open ? `${0.2 + i * 0.06}s` : "0s" }} tabIndex={tab} aria-current={path === n.href ? "page" : undefined}>
                   <span className="mm-art"><Art size={92} /></span>
                   <span className="mm-name">{n.label}</span>
                 </Link>

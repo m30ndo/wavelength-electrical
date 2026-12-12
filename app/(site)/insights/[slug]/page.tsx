@@ -9,6 +9,7 @@ import { ReadingProgress } from "@/components/insights/ReadingProgress";
 import { Icon } from "@/components/Icon";
 import { cat, fmtDate, readMins, toc } from "@/lib/insights";
 import { Curve } from "@/components/Curve";
+import { InsightCover } from "@/components/insights/InsightCover";
 import { JsonLd, abs, breadcrumbLd, BUSINESS_ID } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
@@ -50,9 +51,9 @@ export default async function Article({ params }: { params: Promise<{ slug: stri
             <div className="ahero-media">
               <ReelPlayer url={p.video_url} title={p.title}>{p.cover_url && <img src={p.cover_url} alt="" />}<span className="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M7 4 L20 12 L7 20 Z" fill="#0B1F3F" /></svg></span></ReelPlayer>
             </div>
-          ) : p.cover_url ? (
-            <div className="ahero-media"><img src={p.cover_url} alt="" /></div>
-          ) : null}
+          ) : (
+            <div className="ahero-media"><InsightCover p={p} hero /></div>
+          )}
         </div>
         <Curve />
       </section>
