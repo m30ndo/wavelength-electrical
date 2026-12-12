@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LogoMark } from "./Logo";
 import { EnergyRule } from "./EnergyRule";
+import { AccreditationBadges, SocialIcons } from "./SocialIcons";
 import type { Service, Settings, Town } from "@/lib/data";
 
 export function Footer({ settings, services, towns }: { settings: Settings; services: Service[]; towns: Town[] }) {
@@ -29,6 +30,8 @@ export function Footer({ settings, services, towns }: { settings: Settings; serv
                 </>
               )}
             </p>
+            <SocialIcons social={s} />
+            <AccreditationBadges />
           </div>
           <div>
             <h4>What we fit</h4>

@@ -876,3 +876,24 @@ html { scroll-padding-top: 90px; }
 /* Where the sunbeam hits the panels */
 .zap-hit { transform-box: fill-box; transform-origin: center; animation: zaphit 1.4s ease-out infinite; }
 @keyframes zaphit { 0% { transform: scale(.6); opacity: 1; } 60% { transform: scale(1.5); opacity: .5; } 100% { transform: scale(.6); opacity: 1; } }
+
+/* Footer: social icons and accreditation badges */
+.social-icons { list-style: none; margin: 2px 0 0; padding: 0; display: flex !important; flex-wrap: wrap; gap: 10px !important; }
+.social-icons a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: #dde4ec; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); transition: transform .3s, background .3s, color .3s; }
+.social-icons a:hover, .social-icons a:focus-visible { color: var(--navy); background: var(--volt); transform: translateY(-3px); }
+.badges { display: flex; gap: 12px; margin-top: 6px; }
+.badge { position: relative; overflow: hidden; display: grid; place-items: center; width: 120px; height: 84px; padding: 10px 12px; border-radius: 14px; background: #fff; box-shadow: 0 10px 24px -14px rgba(0,0,0,.6); transition: transform .3s; isolation: isolate; }
+.badge:hover { transform: translateY(-3px); }
+.badge img { max-width: 100%; max-height: 64px; width: auto; height: auto; object-fit: contain; display: block; }
+.badge::after { content: ""; position: absolute; top: -20%; bottom: -20%; left: -60%; width: 40%; background: linear-gradient(105deg, rgba(248,236,98,0) 0%, rgba(248,236,98,.55) 45%, rgba(255,255,255,.9) 50%, rgba(248,236,98,.55) 55%, rgba(248,236,98,0) 100%); transform: skewX(-18deg); animation: glimmer 4.2s ease-in-out infinite; animation-delay: var(--d, 0s); pointer-events: none; }
+.badge:hover::after { animation-duration: 1.2s; }
+@keyframes glimmer { 0%, 55% { left: -60%; } 85%, 100% { left: 130%; } }
+@media (prefers-reduced-motion: reduce) { .badge::after { display: none; } }
+/* Sticky postcode bar on phones: centred, full width, placeholder fully visible */
+@media (max-width: 640px) {
+  .stickybar .wrap { justify-content: center; min-height: 66px; padding-block: 10px; }
+  .stickybar form { width: 100%; max-width: 440px; margin: 0 auto; }
+  .stickybar input { flex: 1 1 auto; width: auto; min-width: 0; font-size: 15px; letter-spacing: .02em; padding: 0 16px; text-align: center; }
+  .stickybar input::placeholder { font-size: 14px; letter-spacing: .04em; }
+  .stickybar .btn { flex: none; padding: 0 18px; }
+}
