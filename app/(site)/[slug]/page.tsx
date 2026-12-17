@@ -7,6 +7,7 @@ import { PageHero } from "@/components/PageHero";
 import { Faqs, Markdown } from "@/components/Blocks";
 import { EXTRAS } from "@/lib/serviceExtras";
 import { SERVICE_GALLERY, photoFor, priceFor } from "@/lib/photos";
+import { Reveal } from "@/components/motion/Reveal";
 import { JsonLd, abs, breadcrumbLd, BUSINESS_ID } from "@/lib/seo";
 
 const CATS: Record<string, string[]> = { "solar-panels": ["solar_panel", "inverter"], "battery-storage": ["battery"], "ev-charging": ["ev_charger"], "heat-pumps": ["heat_pump"] };
@@ -39,7 +40,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     <>
       <PageHero eyebrow="Trusted local installers" title={s.hero_title ?? s.name} lead={s.summary} image={photoFor(slug, s.image_url)} chips={x?.chips} crumbs={[{ href: `/${slug}`, label: s.name }]}>
         <div className="hero-btns">
-          <a href="#quote" className="btn btn-leaf">Get a free quote</a>
+          <a href="#quote" className="btn x-btn x-btn-volt"><span>Get a free quote</span><b aria-hidden="true">→</b></a>
           <a href={tel} className="btn btn-line">Call {settings.company.phone}</a>
         </div>
       </PageHero>
@@ -47,7 +48,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       {price && (
         <section className="band tight">
           <div className="wrap">
-            <div className="price-panel">
+            <Reveal className="price-panel">
               <div>
                 <span className="tag-leaf">Price guide</span>
                 <p className="pp-from">From <b>{price.from}</b></p>
@@ -56,9 +57,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               {price.range && <div className="pp-range"><small>Most homes pay</small><b>{price.range}</b></div>}
               <div className="pp-cta">
                 <p>{typeof guide?.note === "string" ? guide.note : "Your exact price comes after a free survey."}</p>
-                <a href="#quote" className="btn btn-leaf btn-sm">Get my exact price</a>
+                <a href="#quote" className="btn x-btn x-btn-line"><span>Get my exact price</span><b aria-hidden="true">→</b></a>
               </div>
-            </div>
+            </Reveal>
           </div>
         </section>
       )}

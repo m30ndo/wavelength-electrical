@@ -15,7 +15,8 @@ export function PageHero({ eyebrow, title, lead, icon, image, chips, crumbs, chi
   const photo = image || (icon && ICON_PHOTO[icon]) || "/photos/van.jpg";
   return (
     <section className="phero">
-      <div className="wrap phero-grid">
+      <svg className="phero-rings" viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="150" /><circle cx="300" cy="300" r="220" /><circle cx="300" cy="300" r="290" /></svg>
+      <div className="wrap phero-grid" style={{ position: "relative" }}>
         <div>
           {crumbs && (
             <nav className="crumbs" aria-label="Breadcrumb">
@@ -33,6 +34,10 @@ export function PageHero({ eyebrow, title, lead, icon, image, chips, crumbs, chi
           <img src={photo} alt="" />
         </div>
       </div>
+      <svg className="phero-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 44 C260 6 460 8 760 40 S1220 78 1440 30 V80 H0Z" fill="#fff" />
+        <path d="M0 44 C260 6 460 8 760 40 S1220 78 1440 30" fill="none" stroke="#F8EC62" strokeWidth="3" />
+      </svg>
       {crumbs && crumbs.length > 0 && !crumbs[0].href.startsWith("/areas") && !/^\/(solar|battery|ev-|heat|electrical)/.test(crumbs[0].href) && <JsonLd data={breadcrumbLd(crumbs.map((c) => ({ name: c.label, path: c.href })))} />}
     </section>
   );
