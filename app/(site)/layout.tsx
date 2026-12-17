@@ -2,6 +2,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { getServices, getSettings, getTowns } from "@/lib/data";
 import { QuoteSection } from "@/components/QuoteSection";
+import { Doors, DOORS_BOOT } from "@/components/motion/Doors";
 import { JsonLd, businessLd } from "@/lib/seo";
 
 export const revalidate = 60;
@@ -23,6 +24,8 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: vars }} />
+      <script dangerouslySetInnerHTML={{ __html: DOORS_BOOT }} />
+      <Doors />
       <a href="#main" className="sr-only">Skip to content</a>
       <Header phone={settings.company.phone} rating={settings.google_rating} nav={nav} />
       <main id="main">{children}</main>
