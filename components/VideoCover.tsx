@@ -1,38 +1,53 @@
 import { LogoMark } from "./Logo";
-import { BatteryBuddy, BoltMascot, BulbBuddy, ChargerBuddy, HeatPumpBuddy, SunPanel } from "./Characters";
+import { Icon } from "./Icon";
 import { SERIES, type Video } from "@/lib/data";
 
-const ART: Record<string, (p: { size?: number }) => React.JSX.Element> = {
-  "solar-panels": SunPanel, "battery-storage": BatteryBuddy, "ev-charging": ChargerBuddy, "heat-pumps": HeatPumpBuddy, electrical: BulbBuddy,
-};
-
-/* Series colours: background, back wave (+opacity), front wave (+opacity), label, title */
-type Look = { bg: string; w1: string; o1: number; w2: string; o2: number; tag: string; fg: string };
+/* Series looks, all from the brand palette. `ink` is the text colour, `rule` the accent line, `icon` the icon variant. */
+type Look = { bg: string; ink: string; sub: string; rule: string; ring: string; icon: "inverse" | "bare" };
 const LOOK: Record<Video["series"], Look> = {
-  explains: { bg: "#0032A1", w1: "#2B7DE1", o1: 0.35, w2: "#2B7DE1", o2: 0.55, tag: "#F8EC62", fg: "#fff" },
-  install: { bg: "#F8EC62", w1: "#ffffff", o1: 0.55, w2: "#0B1F3F", o2: 1, tag: "#F8EC62", fg: "#fff" },
-  air: { bg: "#0B1F3F", w1: "#2B7DE1", o1: 0.35, w2: "#2B7DE1", o2: 0.55, tag: "#F8EC62", fg: "#fff" },
-  team: { bg: "#DDE4EC", w1: "#ffffff", o1: 0.7, w2: "#0032A1", o2: 1, tag: "#F8EC62", fg: "#fff" },
+  explains: { bg: "#0032A1", ink: "#FFFFFF", sub: "#DDE4EC", rule: "#F8EC62", ring: "rgba(255,255,255,.16)", icon: "inverse" },
+  install: { bg: "#F8EC62", ink: "#0B1F3F", sub: "#0B1F3F", rule: "#0032A1", ring: "rgba(11,31,63,.14)", icon: "bare" },
+  air: { bg: "#0B1F3F", ink: "#FFFFFF", sub: "#DDE4EC", rule: "#F8EC62", ring: "rgba(255,255,255,.14)", icon: "inverse" },
+  team: { bg: "#DDE4EC", ink: "#0B1F3F", sub: "#0B1F3F", rule: "#0032A1", ring: "rgba(0,50,161,.16)", icon: "bare" },
 };
 
-/** A designed cover for a video: series colour, the topic's character, waves, logo, title and play button. */
+const TOPIC: Record<string, { icon: string; label: string }> = {
+  "solar-panels": { icon: "solar", label: "Solar" },
+  "battery-storage": { icon: "battery", label: "Batteries" },
+  "ev-charging": { icon: "ev", label: "EV charging" },
+  "heat-pumps": { icon: "heatpump", label: "Heat pumps" },
+  electrical: { icon: "bulb", label: "Electrical" },
+};
+
+/** A still, fully graphic branded cover (Instagram stills carry burned-in captions, so they are not used here) for a video: series colour, the logo's ring and wave, the topic's bespoke icon, title and a play button. */
 export function VideoCover({ v, idx = 0 }: { v: Video; idx?: number }) {
   const L = LOOK[v.series] ?? LOOK.explains;
-  const Art = (v.service_slug && ART[v.service_slug]) || BoltMascot;
   const s = SERIES[v.series] ?? SERIES.explains;
+  const t = (v.service_slug && TOPIC[v.service_slug]) || { icon: "wave", label: "Wavelength" };
   return (
-    <span className="vcover" style={{ background: L.bg, color: L.fg }}>
-      <svg className="vcover-waves" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 62 C15 52 25 72 50 62 S85 52 100 62 V100 H0Z" fill={L.w1} opacity={L.o1} />
-        <path d="M0 72 C20 62 30 82 55 72 S90 64 100 72 V100 H0Z" fill={L.w2} opacity={L.o2} />
-        <path d="M0 58 C15 48 25 68 50 58 S85 48 100 58" fill="none" stroke="#F8EC62" strokeWidth="1.2" strokeDasharray="1 3" vectorEffect="non-scaling-stroke" className="vcover-ant" />
+    <span className="vc2" style={{ background: L.bg, color: L.ink }}>
+      <svg className="vc2-art" viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <circle cx="45" cy="54" r="30" fill="none" stroke={L.ring} strokeWidth="0.8" />
+        <circle cx="45" cy="54" r="40" fill="none" stroke={L.ring} strokeWidth="0.6" />
+        <circle cx="45" cy="54" r="52" fill="none" stroke={L.ring} strokeWidth="0.4" />
+        <path d="M-2 90 C14 82 24 82 38 90 S64 98 92 88" fill="none" stroke={L.rule} strokeWidth="1.1" strokeLinecap="round" />
       </svg>
-      <span className="vcover-logo"><LogoMark size={44} id={`vc${idx}${v.id ?? ""}`} /></span>
-      <span className="vcover-art bob"><Art size={200} /></span>
-      <span className="vcover-play" aria-hidden="true">▶</span>
-      <span className="vcover-txt">
-        <span className="vcover-ser" style={{ color: L.tag }}>{s.name}</span>
+
+      <span className="vc2-top">
+        <span className="vc2-logo"><LogoMark size={38} id={`vc${idx}`} /></span>
+        <span className="vc2-topic" style={{ borderColor: L.ring, color: L.sub }}>{t.label}</span>
+      </span>
+
+      <span className="vc2-icon"><Icon name={t.icon} size={96} variant={L.icon} /></span>
+
+      <span className="vc2-play" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M8 5 L19 12 L8 19 Z" /></svg>
+      </span>
+
+      <span className="vc2-txt">
+        <span className="vc2-ser"><i style={{ background: L.rule }} />{s.name}</span>
         <b>{v.title}</b>
+        <span className="vc2-watch" style={{ color: L.sub }}>Watch now</span>
       </span>
     </span>
   );

@@ -1199,3 +1199,29 @@ html { scroll-behavior: smooth; }
 .big-ticks.dark li::before { background: var(--volt); color: var(--navy); }
 .dlogo img, .logo-img { width: 100%; height: 100%; object-fit: contain; }
 .dlogo .logo-img { width: 100% !important; height: 100% !important; }
+
+/* Video covers v2: still, smart, brand palette only */
+.vr-reel { padding: 0; }
+.vr-reel, .vr-reel:hover { transform: none; }
+.vr-play, .vcover-play { animation: none !important; }
+.vc2 { position: absolute; inset: 0; display: block; overflow: hidden; text-align: left; }
+.vc2-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vc2-photo + .vc2-art { background: linear-gradient(180deg, rgba(11,31,63,.15) 30%, rgba(11,31,63,.85)); }
+.vc2-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.vc2-top { position: absolute; top: 16px; left: 16px; right: 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.vc2-logo { background: #fff; border-radius: 50%; padding: 2px; display: inline-flex; }
+.vc2-topic { font: 700 11px var(--text); letter-spacing: .08em; text-transform: uppercase; border: 1.5px solid; border-radius: 99px; padding: 6px 10px; }
+.vc2-icon { position: absolute; left: 50%; top: 33.75%; transform: translate(-50%, -50%); display: inline-flex; }
+.vc2-icon svg { width: clamp(84px, 9vw, 104px); height: auto; }
+.vc2-play { position: absolute; left: 50%; top: 33.75%; width: 44px; height: 44px; transform: translate(34px, 30px); border-radius: 50%; background: var(--volt); display: grid; place-items: center; box-shadow: 0 0 0 4px rgba(255,255,255,.9), 0 10px 20px -8px rgba(0,0,0,.5); }
+.vc2-photo ~ .vc2-play { transform: translate(-50%, -50%); width: 64px; height: 64px; }
+.vc2-play svg { margin-left: 2px; }
+.vc2-txt { position: absolute; left: 18px; right: 18px; bottom: 18px; display: grid; gap: 8px; }
+.vc2-ser { display: flex; align-items: center; gap: 8px; font: 800 10.5px var(--head); letter-spacing: .14em; text-transform: uppercase; }
+.vc2-ser i { width: 18px; height: 3px; border-radius: 2px; display: inline-block; }
+.vc2-txt b { font: 400 clamp(19px, 1.7vw, 23px)/1.1 "Archivo Black", var(--head); letter-spacing: -.01em; }
+.vc2-watch { font: 600 13px var(--text); display: flex; align-items: center; gap: 8px; opacity: .9; }
+.vc2-watch::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--orange, #f26a1b); }
+.vc2-play path { fill: var(--navy); }
+.s-install .vc2-play { background: var(--navy); }
+.s-install .vc2-play path { fill: var(--volt); }
