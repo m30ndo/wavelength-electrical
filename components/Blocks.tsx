@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { LogoMark } from "./Logo";
-import { BoltMascot } from "./Characters";
 import { Icon } from "./Icon";
 import { SERIES, type Project, type Review, type Video } from "@/lib/data";
 import { ReelPlayer } from "./ReelPlayer";
@@ -16,7 +15,7 @@ export function ReelCard({ v, idx = 0 }: { v: Video; idx?: number }) {
 }
 
 export function ProjectCard({ p }: { p: Project }) {
-  const photo = p.photos?.[0];
+  const photo = p.photos?.[0]?.replace("/seed/", "/photos/");
   return (
     <article className="card" style={{ padding: 0, overflow: "hidden", display: "flex", flexDirection: "column" }}>
       <div style={{ aspectRatio: "4/3", background: "var(--mist)", position: "relative" }}>
@@ -93,24 +92,9 @@ export function Faqs({ items }: { items: { q: string; a: string }[] }) {
   );
 }
 
-export function CtaBand({ title = "Find out what solar could do for your home", text = "Free survey, itemised quote, no pressure." }: { title?: string; text?: string }) {
-  return (
-    <section className="band">
-      <div className="wrap">
-        <EnergyRule className="cta-rule" />
-        <div className="cta-band">
-          <div style={{ display: "grid", gap: 10, position: "relative" }}>
-            <h2 style={{ color: "var(--navy)" }}>{title}</h2>
-            <p style={{ fontSize: 17 }}>{text}</p>
-          </div>
-          <div style={{ display: "flex", gap: 12, flexWrap: "wrap", position: "relative" }}>
-            <Link href="/find" className="btn btn-royal">Start my free quote</Link>
-          </div>
-          <span style={{ position: "absolute", right: "34%", bottom: -30 }} className="cta-mascot"><BoltMascot size={150} /></span>
-        </div>
-      </div>
-    </section>
-  );
+export function CtaBand(_: { title?: string; text?: string }) {
+  // The quote form now sits above the footer on every page.
+  return null;
 }
 
 export function TechTile({ href, icon, name, text, tag, feature }: { href: string; icon: string; name: string; text?: string; tag?: string; feature?: boolean }) {

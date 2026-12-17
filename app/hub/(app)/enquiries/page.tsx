@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { browserClient } from "@/lib/supabase";
 import { STATUS_LABELS } from "@/lib/resources";
 
-type Enq = { id: string; created_at: string; name: string | null; postcode: string; interests: string[]; phone: string | null; email: string | null; status: string; bedrooms: number | null; timeframe: string | null };
+type Enq = { id: string; created_at: string; name: string | null; postcode: string | null; interests: string[]; phone: string | null; email: string | null; status: string; bedrooms: number | null; timeframe: string | null };
 
 export default function Enquiries() {
   const router = useRouter();

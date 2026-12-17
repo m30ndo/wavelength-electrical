@@ -6,7 +6,7 @@ import { Icon } from "@/components/Icon";
 import { CtaBand, Markdown } from "@/components/Blocks";
 import { ReelPlayer } from "@/components/ReelPlayer";
 import { Accreditations } from "@/components/Accreditations";
-import { BatteryBuddy, BoltMascot, CHARACTER_FOR, ChargerBuddy, HeatPumpBuddy, SunPanel } from "@/components/Characters";
+import { photoFor } from "@/lib/photos";
 
 export const metadata = {
   title: "About Us: Sussex Solar & Electrical Engineers in Lancing",
@@ -31,12 +31,11 @@ export default async function AboutPage() {
 
   return (
     <>
-      <PageHero eyebrow="About Wavelength" title={a.title} lead={a.lead} icon="mascot" crumbs={[{ href: "/about", label: "About us" }]} chips={["Based in Lancing", "Our own engineers, never subcontractors", "MCS · NAPIT · fully insured"]} />
+      <PageHero eyebrow="About Wavelength" title={a.title} lead={a.lead} image="/photos/van.jpg" crumbs={[{ href: "/about", label: "About us" }]} chips={["Based in Lancing", "Our own engineers, never subcontractors", "MCS · NAPIT · fully insured"]} />
 
-      {/* The family of characters, one for each thing we do */}
-      <section className="about-cast" aria-hidden="true">
+      <section className="photo-strip" aria-label="Out and about">
         <div className="wrap">
-          <SunPanel size={170} /><BatteryBuddy size={130} /><BoltMascot size={150} /><ChargerBuddy size={130} /><HeatPumpBuddy size={160} />
+          {["/photos/roof.jpg", "/photos/drone.jpg", "/photos/talk.jpg", "/photos/van-side.jpg", "/photos/battery.jpg"].map((src) => <img key={src} src={src} alt="" loading="lazy" />)}
         </div>
       </section>
 
@@ -96,12 +95,9 @@ export default async function AboutPage() {
 
       <section className="band flow-band">
         <div className="wrap">
-          <div className="section-head rv"><div style={{ display: "grid", gap: 12 }}><span className="eyebrow">What we do</span><h2>Everything for the electric home</h2></div><Link href="/find" className="btn btn-volt">Find my energy tech</Link></div>
-          <div className="pair-grid dark">
-            {services.map((o) => {
-              const A = CHARACTER_FOR[o.icon] ?? SunPanel;
-              return <Link key={o.slug} href={`/${o.slug}`} className="pair tilt"><A size={120} /><b>{o.name}</b><span>{o.tagline}</span></Link>;
-            })}
+          <div className="section-head rv"><div style={{ display: "grid", gap: 12 }}><span className="eyebrow">What we do</span><h2>Everything for the electric home</h2></div><a href="#quote" className="btn btn-leaf">Get a free quote</a></div>
+          <div className="pair-row">
+            {services.map((o) => <Link key={o.slug} href={`/${o.slug}`} className="pair-card"><img src={photoFor(o.slug, o.image_url)} alt="" loading="lazy" /><b>{o.name}</b><small>{o.tagline}</small></Link>)}
           </div>
         </div>
       </section>

@@ -7,7 +7,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
   const latestPost = posts[0]?.published_at ? new Date(posts[0].published_at) : now;
   const fixed: [string, number, MetadataRoute.Sitemap[number]["changeFrequency"]][] = [
-    ["", 1, "weekly"], ["/find", 0.8, "monthly"], ["/insights", 0.8, "weekly"], ["/our-systems", 0.7, "monthly"],
+    ["", 1, "weekly"], ["/insights", 0.8, "weekly"], ["/our-systems", 0.7, "monthly"],
     ["/recent-work", 0.7, "weekly"], ["/about", 0.6, "monthly"], ["/team", 0.5, "monthly"], ["/contact", 0.6, "yearly"],
   ];
   return [

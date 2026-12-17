@@ -23,16 +23,11 @@
    "google": ""
   },
   "home": {
-   "eyebrow": "Sussex solar specialists",
-   "title": "Make your own power. Keep more of your money.",
-   "highlight": "Keep more of your money.",
-   "subtitle": "Solar panels, home batteries, EV chargers and heat pumps, designed and fitted by our own engineers from our base in Lancing. No subcontractors, ever.",
-   "finder_title": "Find the right energy tech for your home",
-   "finder_sub": "Enter your postcode and we'll take it from there.",
-   "lines": [
-    "We're local and a *family-run business.*"
-   ],
-   "hold_seconds": 2
+   "eyebrow": "Trusted local installers",
+   "title": "Your trusted local solar & electrical installers.",
+   "highlight": "local",
+   "subtitle": "A small, friendly team from Lancing. We fit solar panels, home batteries and EV chargers for homes across Sussex, with our own engineers on every job.",
+   "hero_image": "/photos/van.jpg"
   },
   "trust": [
    {
@@ -100,6 +95,34 @@
     "Tidy work and clear handovers"
    ],
    "video_url": ""
+  },
+  "price_guide": {
+   "note": "Guide prices for a typical home, including VAT where it applies. Every home is different, so you get a fixed, itemised price after a free survey.",
+   "solar-panels": {
+    "from": "£5,500",
+    "range": "£5,500 to £8,000",
+    "typical": "4 kW system for a 3-bed home"
+   },
+   "battery-storage": {
+    "from": "£3,500",
+    "range": "£3,500 to £7,000",
+    "typical": "5 to 10 kWh battery added to solar"
+   },
+   "ev-charging": {
+    "from": "£899",
+    "range": "£899 to £1,300",
+    "typical": "Smart charger, standard driveway install"
+   },
+   "heat-pumps": {
+    "from": "£4,000",
+    "range": "£4,000 to £8,000",
+    "typical": "After the £7,500 Boiler Upgrade grant"
+   },
+   "electrical": {
+    "from": "£450",
+    "range": "£450 to £750",
+    "typical": "Consumer unit (fuse board) upgrade"
+   }
   }
  },
  "services": [

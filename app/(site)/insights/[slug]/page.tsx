@@ -3,12 +3,10 @@ import Link from "next/link";
 import { getPost, getPosts } from "@/lib/data";
 import { CtaBand, Markdown } from "@/components/Blocks";
 import { ReelPlayer } from "@/components/ReelPlayer";
-import { PostcodeStart } from "@/components/PostcodeStart";
 import { InsightCard } from "@/components/insights/InsightCard";
 import { ReadingProgress } from "@/components/insights/ReadingProgress";
 import { Icon } from "@/components/Icon";
 import { cat, fmtDate, readMins, toc } from "@/lib/insights";
-import { Curve } from "@/components/Curve";
 import { InsightCover } from "@/components/insights/InsightCover";
 import { JsonLd, abs, breadcrumbLd, BUSINESS_ID } from "@/lib/seo";
 
@@ -55,7 +53,6 @@ export default async function Article({ params }: { params: Promise<{ slug: stri
             <div className="ahero-media"><InsightCover p={p} hero /></div>
           )}
         </div>
-        <Curve />
       </section>
 
       <section className="band">
@@ -73,7 +70,7 @@ export default async function Article({ params }: { params: Promise<{ slug: stri
             <div className="aside-cta">
               <b>Want the numbers for your home?</b>
               <p>Free survey, itemised quote, no pressure.</p>
-              <PostcodeStart />
+              <a href="#quote" className="btn btn-leaf btn-sm">Get a free quote</a>
               {c.service && <Link href={c.service} className="aside-link">{c.serviceName} →</Link>}
             </div>
           </aside>

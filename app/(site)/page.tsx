@@ -1,199 +1,147 @@
 import Link from "next/link";
-import { getFaqs, getPosts, getProducts, getProjects, getReviews, getServices, getSettings, getVideos } from "@/lib/data";
-import { HeroWaves } from "@/components/home/HeroWaves";
-import { HeroHeadline } from "@/components/home/HeroHeadline";
-import { VideoRail } from "@/components/home/VideoRail";
-import { HowTrack } from "@/components/home/HowTrack";
-import { BigReviews } from "@/components/home/BigReviews";
-import { EnergyRule } from "@/components/EnergyRule";
-import { PostcodeStart } from "@/components/PostcodeStart";
-import { CtaBand, Faqs, ProjectCard } from "@/components/Blocks";
-import { BatteryBuddy, BoltMascot, CHARACTER_FOR, ChargerBuddy, HomeScene, SunPanel } from "@/components/Characters";
-import { Curve } from "@/components/Curve";
-import { StickyBar } from "@/components/StickyBar";
+import { getFaqs, getProjects, getServices, getSettings } from "@/lib/data";
+import { Faqs } from "@/components/Blocks";
+import { AccreditationBadges } from "@/components/SocialIcons";
+import { photoFor, priceFor } from "@/lib/photos";
 
 export const metadata = { alternates: { canonical: "/" }, openGraph: { url: "/" } };
 
+const SHORT: Record<string, string> = {
+  "solar-panels": "Make your own clean power and cut your bills.",
+  "battery-storage": "Store your solar and use it in the evening.",
+  "ev-charging": "Charge your car cheaply on your own driveway.",
+  electrical: "Fuse boards, rewires, lighting and safety checks.",
+  "heat-pumps": "Low-carbon heating, with the £7,500 grant.",
+};
+
 export default async function Home() {
-  const [settings, services, videos, projects, reviews, posts, faqs, products] = await Promise.all([
-    getSettings(), getServices(), getVideos(), getProjects(), getReviews(), getPosts(), getFaqs(), getProducts(),
-  ]);
-  const brands = Array.from(new Set([...products.filter((p) => p.category !== "mounting").map((p) => p.brand).filter(Boolean), "SolarEdge", "Tesla", "Sigenergy", "Hypervolt", "Ohme", "myenergi"]));
-  const logos: Record<string, string | null | undefined> = Object.fromEntries(products.filter((p) => p.logo_url).map((p) => [p.brand, p.logo_url]));
-  const marquee = [...brands, ...(settings.accreditations as string[]).map((a) => (a === "Fully insured" ? a : `${a} certified`))];
-  const h = settings.home;
-
-
-  const why = [
-    { Art: SunPanel, title: "Make your own power.", text: "A solar system designed around your roof, with your projected savings shown before you commit.", href: "/solar-panels", cta: "Explore solar" },
-    { Art: BatteryBuddy, title: "Keep the sunshine for later.", text: "Store what your panels make by day and use it all evening, or keep the lights on in a power cut.", href: "/battery-storage", cta: "Explore batteries" },
-    { Art: ChargerBuddy, title: "Fill up on your driveway.", text: "A smart charger that tops up your car on the cheapest rates, or straight from your own solar.", href: "/ev-charging", cta: "Explore EV chargers" },
-    { Art: BoltMascot, title: "One team, start to finish.", text: "Survey, design, install and aftercare by our own engineers from Lancing. Never subcontractors.", href: "/team", cta: "Meet the team" },
-  ];
+  const [settings, services, projects, faqs] = await Promise.all([getSettings(), getServices(), getProjects(), getFaqs()]);
+  const h = settings.home as Record<string, string>;
+  const guide = (settings as Record<string, unknown>).price_guide as Record<string, unknown> | undefined;
+  const tel = `tel:${settings.company.phone.replace(/\s/g, "")}`;
+  const title = h.title || "Your trusted local solar & electrical installers.";
+  const hl = h.highlight && title.includes(h.highlight) ? h.highlight : "";
+  const [before, after] = hl ? title.split(hl) : [title, ""];
+  const order = ["solar-panels", "battery-storage", "ev-charging", "electrical", "heat-pumps"];
+  const rank = (slug: string) => (order.includes(slug) ? order.indexOf(slug) : 99);
+  const list = [...services].sort((a, b) => rank(a.slug) - rank(b.slug));
 
   return (
     <>
-      <StickyBar rating={settings.google_rating} />
-
-      <section className="hero2 has-curve">
-        <HeroWaves />
-        <span className="blob" style={{ width: 620, height: 620, right: -120, top: -160 }} />
-        <div className="wrap hero2-grid">
-          <div>
-            <span className="rating-chip"><span className="stars">★★★★★</span> {settings.google_rating.label} on Google · {settings.google_rating.count} reviews</span>
-            <HeroHeadline title={h.title} highlight={h.highlight} lines={(h as { lines?: string[] }).lines} hold={(h as { hold_seconds?: number }).hold_seconds} />
+      <section className="hero-local">
+        <div className="wrap hero-grid">
+          <div className="hero-copy">
+            <span className="tag-leaf">{h.eyebrow || "Trusted local installers"}</span>
+            <h1>{before}{hl && <span className="hl">{hl}</span>}{after}</h1>
             <p className="lead">{h.subtitle}</p>
-            <PostcodeStart label={h.finder_title} />
-            <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 4 }}>
-              {(settings.accreditations as string[]).map((a) => (
-                <span key={a} style={{ font: "700 13px var(--text)", color: "#fff", border: "1px solid rgba(255,255,255,.3)", borderRadius: 99, padding: "6px 12px" }}>✓ {a}</span>
-              ))}
+            <div className="hero-btns">
+              <a href="#quote" className="btn btn-leaf">Get a free quote</a>
+              <a href={tel} className="btn btn-line">Call {settings.company.phone}</a>
+            </div>
+            <div className="hero-trust">
+              <span className="g-rating"><b>{settings.google_rating.label}</b><span className="stars">★★★★★</span><small>{settings.google_rating.count} Google reviews</small></span>
+              <AccreditationBadges />
             </div>
           </div>
-          <HomeScene className="scene" />
+          <div className="hero-photos">
+            <figure className="hp-main"><img src={h.hero_image || "/photos/van.jpg"} alt="The Wavelength Electrical van on a job in Sussex" /></figure>
+            <figure className="hp-a"><img src="/photos/roof.jpg" alt="One of our engineers on site" /></figure>
+            <figure className="hp-b"><img src="/photos/drone.jpg" alt="Solar panels we fitted, seen from above" /></figure>
+            <span className="hp-sticker">Spot our van<br />around Lancing!</span>
+          </div>
         </div>
-        <Curve />
       </section>
-
-      <div className="marq" aria-label={`Brands and accreditations: ${marquee.join(", ")}`}>
-        <div aria-hidden="true">
-          {[...marquee, ...marquee].map((b, i) => logos[b] ? <span key={i} className="mq-wrap"><i className="mq-logo"><img src={logos[b]!} alt={`${b} logo`} /></i></span> : <span key={i}>{b}</span>)}
-        </div>
-      </div>
 
       <section className="band">
         <div className="wrap">
-          <div style={{ maxWidth: 760, marginBottom: 40 }}>
-            <span className="eyebrow">Why Wavelength</span>
-            <h2 style={{ marginTop: 12 }}>Clean power for your home, fitted by people who love it.</h2>
+          <div className="head-c">
+            <span className="tag-leaf">What we fit</span>
+            <h2>Clean energy for your home, with an honest price guide.</h2>
           </div>
-          <div className="grid g2" style={{ gap: 24 }}>
-            {why.map(({ Art, title, text, href, cta }) => (
-              <article key={title} className="feature-card">
-                <div className="art"><Art size={230} /></div>
-                <h3>{title}</h3>
-                <p>{text}</p>
-                <Link href={href} className="btn btn-outline btn-sm">{cta}</Link>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <div className="wrap"><EnergyRule /></div>
-      <section className="band white">
-        <div className="wrap">
-          <div className="section-head">
-            <div style={{ display: "grid", gap: 12 }}>
-              <span className="eyebrow">Home energy tech</span>
-              <h2>What would you like to power up?</h2>
-            </div>
-            <Link href="/find" className="btn btn-royal">Find my energy tech</Link>
-          </div>
-          <div className="bento">
-            {services.map((sv, i) => {
-              const Art = CHARACTER_FOR[sv.icon] ?? SunPanel;
+          <div className="svc-grid">
+            {list.map((sv) => {
+              const p = priceFor(guide, sv.slug);
               return (
-                <Link key={sv.slug} href={`/${sv.slug}`} className={`tile t${Math.min(i + 1, 5)} tilt rv`}>
-                  {sv.featured && <span className="tag">Our speciality</span>}
-                  <div className="ic"><Art size={i === 0 ? 320 : 170} /></div>
-                  <h3>{sv.name}</h3>
-                  {sv.tagline && !(sv.featured && /speciality/i.test(sv.tagline)) && <p>{sv.tagline}</p>}
-                  <span className="go">Explore <i>→</i></span>
+                <Link key={sv.slug} href={`/${sv.slug}`} className={`svc-card ${sv.slug === "heat-pumps" ? "minor" : ""}`}>
+                  <div className="svc-photo"><img src={photoFor(sv.slug, sv.image_url)} alt="" loading="lazy" /></div>
+                  <div className="svc-body">
+                    <h3>{sv.name}</h3>
+                    <p>{SHORT[sv.slug] ?? sv.tagline}</p>
+                    {p && (
+                      <div className="price-chip">
+                        <small>Guide price</small>
+                        <b>from {p.from}</b>
+                        {p.typical && <span>{p.typical}</span>}
+                      </div>
+                    )}
+                    <span className="go">See prices &amp; details →</span>
+                  </div>
                 </Link>
               );
             })}
           </div>
+          {typeof guide?.note === "string" && <p className="price-note">{guide.note}</p>}
         </div>
       </section>
 
-      <section className="band">
-        <div className="wrap">
-          <div className="panel-bold">
-            <span className="blob" style={{ width: 420, height: 420, right: -80, bottom: -160, opacity: 0.4 }} />
-            <div style={{ position: "relative" }}>
-              <span className="eyebrow">Solar + battery</span>
-              <h2 style={{ marginTop: 12 }}>Designed as one system, around how you live.</h2>
-              <ul>
-                <li>Panels sized to your roof and your real usage</li>
-                <li>A battery that stores daytime solar for the evening</li>
-                <li>Charging on cheaper overnight rates, set up for you</li>
-                <li>Backup options to keep key circuits on in a power cut</li>
-              </ul>
-              <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-                <Link href="/find?tech=solar" className="btn btn-volt">Check my home</Link>
-                <Link href="/our-systems" className="btn btn-ghost">The kit we fit</Link>
-              </div>
-            </div>
-            <div style={{ display: "flex", justifyContent: "center", alignItems: "end", gap: 0, position: "relative" }}>
-              <SunPanel size={300} />
-              <BatteryBuddy size={230} />
-            </div>
+      <section className="band leafy">
+        <div className="wrap local-grid">
+          <div className="local-photos">
+            <img src="/photos/talk.jpg" alt="Our engineer explaining a battery install" loading="lazy" />
+            <img src="/photos/garage.jpg" alt="On site at a customer's home" loading="lazy" />
+            <img src="/photos/van-side.jpg" alt="Our van" loading="lazy" />
+          </div>
+          <div className="local-copy">
+            <span className="tag-leaf on-leaf">Your local team</span>
+            <h2>Local installers, not a call centre.</h2>
+            <ul className="big-ticks">
+              <li><b>Based in Lancing.</b> We work across Sussex and we&rsquo;re never far away.</li>
+              <li><b>Our own engineers.</b> The people who quote are the people who fit it.</li>
+              <li><b>Kit we&rsquo;d fit at home.</b> Reliable, efficient and good for the planet.</li>
+            </ul>
+            <Link href="/team" className="btn btn-white">Meet the team</Link>
           </div>
         </div>
       </section>
-
-      <HowTrack />
-
-      <VideoRail videos={videos} instagram={settings.social.instagram || undefined} />
-
-      <div className="wrap" style={{ paddingBlock: 8 }}><EnergyRule /></div>
-      <BigReviews reviews={reviews} rating={settings.google_rating} />
 
       {projects.length > 0 && (
         <section className="band">
           <div className="wrap">
             <div className="section-head">
-              <div style={{ display: "grid", gap: 12 }}>
-                <span className="eyebrow">Recent work</span>
-                <h2>Fresh off the scaffold.</h2>
-              </div>
-              <Link href="/recent-work" className="btn btn-outline btn-sm">See all recent work →</Link>
+              <div className="head-l"><span className="tag-leaf">Recent jobs</span><h2>Fitted by us, around Sussex.</h2></div>
+              <Link href="/recent-work" className="btn btn-line btn-sm">See more of our work →</Link>
             </div>
-            <div className="grid g4">{projects.slice(0, 4).map((p, i) => <ProjectCard key={p.id ?? i} p={p} />)}</div>
-          </div>
-        </section>
-      )}
-
-      {posts.length > 0 && (
-        <section className="band white">
-          <div className="wrap">
-            <div className="section-head">
-              <div style={{ display: "grid", gap: 12 }}>
-                <span className="eyebrow">Insights</span>
-                <h2>Going electric, honestly explained.</h2>
-              </div>
-              <Link href="/insights" className="btn btn-outline btn-sm">All insights →</Link>
-            </div>
-            <div className="grid g3">
-              {posts.slice(0, 3).map((p) => (
-                <Link key={p.slug} href={`/insights/${p.slug}`} className="card" style={{ padding: 0, overflow: "hidden", textDecoration: "none", color: "inherit" }}>
-                  {p.cover_url && <img src={p.cover_url} alt="" style={{ width: "100%", aspectRatio: "16/10", objectFit: "cover" }} loading="lazy" />}
-                  <div style={{ padding: 24, display: "grid", gap: 8 }}>
-                    <span className="eyebrow">{p.category}</span>
-                    <h3 style={{ fontSize: 21 }}>{p.title}</h3>
-                    <p className="muted" style={{ fontSize: 15 }}>{p.excerpt}</p>
-                  </div>
-                </Link>
+            <div className="work-grid">
+              {projects.slice(0, 4).map((p, i) => (
+                <figure key={p.id ?? i} className="work">
+                  {p.photos?.[0] && <img src={p.photos[0].replace("/seed/", "/photos/")} alt={`${p.system ?? "Install"} in ${p.town ?? "Sussex"}`} loading="lazy" />}
+                  <figcaption><b>{p.system}</b>{p.town && <span>📍 {p.town}</span>}</figcaption>
+                </figure>
               ))}
             </div>
           </div>
         </section>
       )}
 
-      <section className="band">
-        <div className="wrap grid g2" style={{ gap: 48 }}>
-          <div style={{ display: "grid", gap: 12, alignContent: "start" }}>
-            <span className="eyebrow">Questions</span>
-            <h2>Good to know.</h2>
-            <p className="lead">Can't see your question? Call {settings.company.phone} and speak to an engineer.</p>
-            <BoltMascot size={150} />
-          </div>
-          <Faqs items={faqs.map((f) => ({ q: f.question, a: f.answer }))} />
+      <section className="band cream">
+        <div className="wrap">
+          <div className="head-c"><span className="tag-leaf">Simple as 1, 2, 3</span><h2>How it works</h2></div>
+          <ol className="steps3">
+            <li><span>1</span><b>Tell us what you need</b><p>Use the form below or give us a call.</p></li>
+            <li><span>2</span><b>Free home visit</b><p>We take a look and give you a fixed price.</p></li>
+            <li><span>3</span><b>We fit it</b><p>Our own team, tidy work, all paperwork done.</p></li>
+          </ol>
         </div>
       </section>
 
-      <CtaBand />
+      {faqs.length > 0 && (
+        <section className="band">
+          <div className="wrap faq-wrap">
+            <div className="head-l"><span className="tag-leaf">Questions</span><h2>Good to know</h2></div>
+            <Faqs items={faqs.map((f) => ({ q: f.question, a: f.answer }))} />
+          </div>
+        </section>
+      )}
     </>
   );
 }

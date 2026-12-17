@@ -5,7 +5,7 @@ import { browserClient } from "@/lib/supabase";
 import { STATUS_LABELS, money } from "@/lib/resources";
 import { Icon } from "@/components/Icon";
 
-type Enq = { id: string; name: string | null; postcode: string; interests: string[]; status: string; created_at: string; source: string | null };
+type Enq = { id: string; name: string | null; postcode: string | null; interests: string[]; status: string; created_at: string; source: string | null };
 
 export default function Dashboard() {
   const [enq, setEnq] = useState<Enq[]>([]);
@@ -52,7 +52,7 @@ export default function Dashboard() {
                 {items.slice(0, 8).map((e) => (
                   <Link key={e.id} href={`/hub/enquiries/${e.id}`} className="lead-card">
                     <b>{e.name ?? "No name"}</b>
-                    <span>{e.postcode} · {e.interests.join(", ")}</span>
+                    <span>{[e.postcode, e.interests.join(", ")].filter(Boolean).join(" · ")}</span>
                     <span className="muted" style={{ fontSize: 12 }}>{new Date(e.created_at).toLocaleDateString("en-GB")}</span>
                   </Link>
                 ))}

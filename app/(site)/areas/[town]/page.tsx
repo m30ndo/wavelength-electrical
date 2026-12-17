@@ -2,7 +2,6 @@ import { notFound } from "next/navigation";
 import { getProjects, getServices, getTown, getTowns } from "@/lib/data";
 import { PageHero } from "@/components/PageHero";
 import { CtaBand, Markdown, ProjectCard, TechTile } from "@/components/Blocks";
-import { PostcodeStart } from "@/components/PostcodeStart";
 import Link from "next/link";
 import { JsonLd, abs, breadcrumbLd, BUSINESS_ID } from "@/lib/seo";
 
@@ -27,8 +26,9 @@ export default async function TownPage({ params }: { params: Promise<{ town: str
           <div style={{ display: "grid", gap: 16 }}>
             {t.body ? <Markdown text={t.body} /> : <p className="lead">We're a short drive away in Lancing, so surveys, installs and aftercare in {t.name} are all handled by our own team.</p>}
           </div>
-          <div className="card soft" style={{ background: "var(--royal)", borderColor: "var(--royal)" }}>
-            <PostcodeStart label={`Check your ${t.name} home`} tech="solar" />
+          <div className="quote-mini">
+            <img src="/photos/van.jpg" alt="" loading="lazy" />
+            <div><b>Need a hand in {t.name}?</b><p>We&rsquo;re just down the road in Lancing.</p><a href="#quote" className="btn btn-leaf btn-sm">Get a free quote</a></div>
           </div>
         </div>
       </section>

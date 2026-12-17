@@ -17,7 +17,7 @@ export default async function Contact() {
       <section className="band">
         <div className="wrap contact-grid">
           <a href={tel} className="ccard rv"><Icon name="phone" size={64} variant="volt" /><h3>Call us</h3><p className="big">{c.phone}</p><span className="muted">Speak to the team directly.</span></a>
-          <Link href="/find" className="ccard feature rv"><Icon name="quote" size={64} variant="volt" /><h3>Get a free quote</h3><p>Two minutes with our energy finder. Your enquiry goes straight to the team.</p><span className="go">Start now →</span></Link>
+          <a href="#quote" className="ccard feature rv"><Icon name="quote" size={64} variant="volt" /><h3>Get a free quote</h3><p>Fill in the short form below. It comes straight to the team.</p><span className="go">Go to the form ↓</span></a>
           <div className="ccard rv"><Icon name="pin" size={64} variant="volt" /><h3>Visit us</h3><p>{c.address}</p>{c.email && <a href={`mailto:${c.email}`} className="muted">{c.email}</a>}</div>
         </div>
       </section>

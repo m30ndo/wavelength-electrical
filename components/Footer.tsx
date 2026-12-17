@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { LogoMark } from "./Logo";
-import { EnergyRule } from "./EnergyRule";
 import { AccreditationBadges, SocialIcons } from "./SocialIcons";
 import type { Service, Settings, Town } from "@/lib/data";
 
@@ -9,16 +8,12 @@ export function Footer({ settings, services, towns }: { settings: Settings; serv
   const s = settings.social as Record<string, string>;
   return (
     <>
-    <svg className="curve" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" style={{ display: "block", marginBottom: -1 }}>
-      <path d="M0 90 L0 58 C 360 -10 1080 -10 1440 40 L1440 90 Z" fill="#06132a" />
-    </svg>
     <footer className="footer">
       <div className="wrap">
-        <EnergyRule dark className="foot-rule" />
         <div className="grid g4" style={{ gap: 32 }}>
           <div style={{ display: "grid", gap: 14, alignContent: "start" }}>
             <LogoMark size={72} id="ftr" />
-            <p>Sussex renewable energy, fitted by our own engineers.</p>
+            <p>Trusted local installers. Solar, batteries, EV chargers and electrical work from our base in Lancing.</p>
             <p>
               <a href={`tel:${c.phone.replace(/\s/g, "")}`} style={{ font: "800 20px var(--head)", color: "#fff" }}>
                 {c.phone}
