@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { getFaqs, getProjects, getServices, getSettings } from "@/lib/data";
+import { getFaqs, getProjects, getServices, getSettings, getVideos } from "@/lib/data";
+import { VideoRail } from "@/components/home/VideoRail";
 import { Faqs } from "@/components/Blocks";
 import { AccreditationBadges } from "@/components/SocialIcons";
 import { photoFor, priceFor } from "@/lib/photos";
@@ -15,7 +16,7 @@ const SHORT: Record<string, string> = {
 };
 
 export default async function Home() {
-  const [settings, services, projects, faqs] = await Promise.all([getSettings(), getServices(), getProjects(), getFaqs()]);
+  const [settings, services, projects, faqs, videos] = await Promise.all([getSettings(), getServices(), getProjects(), getFaqs(), getVideos()]);
   const h = settings.home as Record<string, string>;
   const guide = (settings as Record<string, unknown>).price_guide as Record<string, unknown> | undefined;
   const tel = `tel:${settings.company.phone.replace(/\s/g, "")}`;
@@ -103,6 +104,8 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      {videos.length > 0 && <VideoRail videos={videos} instagram={(settings.social as Record<string, string>).instagram || undefined} />}
 
       {projects.length > 0 && (
         <section className="band">

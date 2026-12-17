@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import BrandLogo from "@/components/BrandLogo";
-import { getProducts, getProjects, getService, getServices, getSettings, CATEGORY_LABELS } from "@/lib/data";
+import { getProducts, getProjects, getService, getServices, getSettings, getVideos, CATEGORY_LABELS } from "@/lib/data";
+import { VideoRail } from "@/components/home/VideoRail";
 import { PageHero } from "@/components/PageHero";
 import { Faqs, Markdown } from "@/components/Blocks";
 import { EXTRAS } from "@/lib/serviceExtras";
@@ -22,7 +23,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const s = await getService(slug);
   if (!s) notFound();
-  const [products, projects, services, settings] = await Promise.all([getProducts(), getProjects(slug), getServices(), getSettings()]);
+  const [products, projects, services, settings, videos] = await Promise.all([getProducts(), getProjects(slug), getServices(), getSettings(), getVideos(slug)]);
   const guide = (settings as Record<string, unknown>).price_guide as Record<string, unknown> | undefined;
   const price = priceFor(guide, slug);
   const kit = products.filter((p) => (CATS[slug] ?? []).includes(p.category)).slice(0, 4);
@@ -85,6 +86,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </div>
         </section>
       )}
+
+      {videos.length > 0 && <VideoRail videos={videos} />}
 
       {kit.length > 0 && (
         <section className="band">
