@@ -20,6 +20,7 @@ const BOLT = "M118,52 L82,108 L104,108 L90,160 L134,94 L111,94 L130,52 Z";
 
 /** The branded social sharing image: royal blue, big headline, the bolt, a marching yellow line. */
 export async function ogImage({ kicker, title, foot = "Solar · Batteries · EV chargers · Heat pumps · Electrical" }: { kicker: string; title: string; foot?: string }) {
+  const logo = `data:image/png;base64,${(await readFile(join(process.cwd(), "public/logo-512.png"))).toString("base64")}`;
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "linear-gradient(135deg, #0a47c9 0%, #0032A1 45%, #0B1F3F 100%)", padding: "64px 72px", color: "#fff", fontFamily: "Inter", position: "relative" }}>
@@ -27,7 +28,7 @@ export async function ogImage({ kicker, title, foot = "Solar · Batteries · EV 
           <path d={BOLT} fill="#F8EC62" stroke="#0B1F3F" strokeWidth="4" strokeLinejoin="round" />
         </svg>
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-          <svg width="74" height="74" viewBox="40 40 120 120"><circle cx="100" cy="100" r="58" fill="#2B7DE1" stroke="#fff" strokeWidth="6" /><path d={BOLT} fill="#F8EC62" stroke="#0B1F3F" strokeWidth="4" transform="translate(100 100) scale(.82) translate(-108 -106)" /></svg>
+          <img src={logo} width={84} height={84} alt="" />
           <div style={{ display: "flex", flexDirection: "column" }}>
             <span style={{ fontFamily: "Archivo", fontSize: 34, lineHeight: 1 }}>Wavelength</span>
             <span style={{ fontSize: 20, color: "#c9d6ea", marginTop: 4 }}>Electrical · Lancing, Sussex</span>

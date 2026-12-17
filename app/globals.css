@@ -1197,3 +1197,5 @@ html { scroll-behavior: smooth; }
 .qf-tick { background: var(--orange); }
 .ticks li::before { color: var(--orange); }
 .big-ticks.dark li::before { background: var(--volt); color: var(--navy); }
+.dlogo img, .logo-img { width: 100%; height: 100%; object-fit: contain; }
+.dlogo .logo-img { width: 100% !important; height: 100% !important; }

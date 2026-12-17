@@ -30,7 +30,7 @@ export default async function Article({ params }: { params: Promise<{ slug: stri
     image: p.cover_url ? [abs(p.cover_url)] : [abs("/opengraph-image")],
     datePublished: p.published_at ?? undefined, dateModified: (p as { updated_at?: string }).updated_at ?? p.published_at ?? undefined,
     author: { "@type": "Organization", name: p.author ?? "Wavelength Electrical", url: abs("/about") },
-    publisher: { "@id": BUSINESS_ID, "@type": "Organization", name: "Wavelength Electrical", logo: { "@type": "ImageObject", url: abs("/icon.svg") } },
+    publisher: { "@id": BUSINESS_ID, "@type": "Organization", name: "Wavelength Electrical", logo: { "@type": "ImageObject", url: abs("/logo-512.png") } },
     wordCount: (p.body ?? "").split(/\s+/).length,
   };
   return (

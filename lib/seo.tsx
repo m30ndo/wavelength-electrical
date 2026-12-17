@@ -16,7 +16,7 @@ export function businessLd(s: Settings, services: Service[], towns: Town[]) {
     name: c.name,
     legalName: c.legal,
     url: SITE,
-    logo: abs("/icon.svg"),
+    logo: abs("/logo-512.png"),
     image: abs("/opengraph-image"),
     telephone: c.phone,
     ...(c.email ? { email: c.email } : {}),
