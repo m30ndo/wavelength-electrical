@@ -934,3 +934,22 @@ html { scroll-padding-top: 90px; }
 .marq .mq-logo { display: inline-flex; align-items: center; background: #fff; border: 2px solid var(--navy); border-radius: 12px; padding: 4px 14px; height: 1.6em; vertical-align: middle; }
 .marq .mq-logo img { height: 24px; width: auto; max-width: 120px; object-fit: contain; display: block; }
 .kit-top .pill, .card .pill { flex-shrink: 0; }
+
+/* Animated hero headline (HeroHeadline) */
+.hh-stack { display: grid; }
+.hh-line { grid-area: 1 / 1; visibility: hidden; }
+.hh-line.in, .hh-line.out { visibility: visible; }
+.hh-line.out { pointer-events: none; }
+.hh .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .02em .1em; margin: 0 -.02em -.1em; }
+.hh .w em { font-style: normal; color: var(--volt); }
+.hh .w > span, .hh .w > em > span { display: inline-block; transform: translateY(110%); }
+.hh-line.in .w > span, .hh-line.in .w > em > span { animation: hhIn .75s cubic-bezier(.2,.85,.25,1) var(--d, 0ms) both; }
+.hh-line.out .w > span, .hh-line.out .w > em > span { transform: none; animation: hhOut .5s cubic-bezier(.6,0,.75,.25) calc(var(--d, 0ms) * .4) both; }
+@keyframes hhIn { from { transform: translateY(110%); } to { transform: none; } }
+@keyframes hhOut { from { transform: none; } to { transform: translateY(-110%); } }
+@media (prefers-reduced-motion: reduce) {
+  .hh .w > span, .hh .w > em > span { transform: none !important; }
+  .hh-line.out { visibility: hidden; }
+}
+html.doors-on .hh .w > span, html.doors-on .hh .w > em > span, html.doors-first .hh .w > span, html.doors-first .hh .w > em > span { animation-play-state: paused; }
+.hh .w + .w, .hh .w { margin-right: .04em; }

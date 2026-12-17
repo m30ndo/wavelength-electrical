@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getFaqs, getPosts, getProducts, getProjects, getReviews, getServices, getSettings, getVideos } from "@/lib/data";
 import { HeroWaves } from "@/components/home/HeroWaves";
+import { HeroHeadline } from "@/components/home/HeroHeadline";
 import { VideoRail } from "@/components/home/VideoRail";
 import { HowTrack } from "@/components/home/HowTrack";
 import { BigReviews } from "@/components/home/BigReviews";
@@ -21,7 +22,6 @@ export default async function Home() {
   const logos: Record<string, string | null | undefined> = Object.fromEntries(products.filter((p) => p.logo_url).map((p) => [p.brand, p.logo_url]));
   const marquee = [...brands, ...(settings.accreditations as string[]).map((a) => (a === "Fully insured" ? a : `${a} certified`))];
   const h = settings.home;
-  const [before, after] = h.title.includes(h.highlight) ? [h.title.replace(h.highlight, ""), h.highlight] : [h.title, ""];
 
 
   const why = [
@@ -41,10 +41,7 @@ export default async function Home() {
         <div className="wrap hero2-grid">
           <div>
             <span className="rating-chip"><span className="stars">★★★★★</span> {settings.google_rating.label} on Google · {settings.google_rating.count} reviews</span>
-            <h1 style={{ marginTop: 22 }}>
-              {before}
-              <em>{after}</em>
-            </h1>
+            <HeroHeadline title={h.title} highlight={h.highlight} lines={(h as { lines?: string[] }).lines} hold={(h as { hold_seconds?: number }).hold_seconds} />
             <p className="lead">{h.subtitle}</p>
             <PostcodeStart label={h.finder_title} />
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 4 }}>

@@ -3,7 +3,7 @@ import { SettingsEditor, type Section } from "@/components/hub/SettingsEditor";
 
 const SECTIONS: Section[] = [
   { key: "company", title: "Company details", help: "Shown in the header, footer, quotes and invoices.", long: ["address", "areas"] },
-  { key: "home", title: "Homepage hero", help: "The highlight is the part of the title shown in yellow.", long: ["subtitle", "title"] },
+  { key: "home", title: "Homepage hero", help: "The highlight is the part of the title shown in yellow. Extra headline lines rotate in after the title, one per line; wrap words in *asterisks* to show them in yellow. Hold time is how long each line stays on screen.", long: ["subtitle", "title", "lines"], labels: { lines: "Extra headline lines (one per line)", hold_seconds: "Hold time (seconds)" }, defaults: { lines: [], hold_seconds: 2 } },
   { key: "about", title: "About page", help: "The story supports ## headings and **bold**. Video can be a YouTube or Instagram link.", long: ["title", "lead", "story", "values", "video_url"] },
   { key: "trust", title: "Trust tiles (homepage)", help: "Icon names: shield, star, team, pin, solar, battery, ev." },
   { key: "accreditations", title: "Accreditations", help: "One per line." },

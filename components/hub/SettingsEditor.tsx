@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { browserClient } from "@/lib/supabase";
 
-export type Section = { key: string; title: string; help?: string; labels?: Record<string, string>; long?: string[]; colors?: boolean };
+export type Section = { key: string; title: string; help?: string; labels?: Record<string, string>; long?: string[]; colors?: boolean; defaults?: Record<string, any> };
 
 const human = (k: string) => k.replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase());
 
@@ -22,7 +22,7 @@ export function SettingsEditor({ sections, title }: { sections: Section[]; title
     browserClient().from("settings").select("key,value").in("key", sections.map((s) => s.key)).then(({ data }) => {
       const o: Record<string, any> = {};
       (data ?? []).forEach((r: any) => (o[r.key] = r.value));
-      sections.forEach((s) => (o[s.key] ??= {}));
+      sections.forEach((s) => { o[s.key] ??= {}; if (s.defaults && typeof o[s.key] === "object" && !Array.isArray(o[s.key])) o[s.key] = { ...s.defaults, ...o[s.key] }; });
       setVals(o);
     });
   }, [sections]);

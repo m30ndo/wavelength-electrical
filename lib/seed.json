@@ -28,7 +28,11 @@
    "highlight": "Keep more of your money.",
    "subtitle": "Solar panels, home batteries, EV chargers and heat pumps, designed and fitted by our own engineers from our base in Lancing. No subcontractors, ever.",
    "finder_title": "Find the right energy tech for your home",
-   "finder_sub": "Enter your postcode and we'll take it from there."
+   "finder_sub": "Enter your postcode and we'll take it from there.",
+   "lines": [
+    "We're local and a *family-run business.*"
+   ],
+   "hold_seconds": 2
   },
   "trust": [
    {
