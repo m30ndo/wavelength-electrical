@@ -1,12 +1,14 @@
 "use client";
 import { useEffect, useState } from "react";
+import { MediaInput } from "./MediaInput";
 import { browserClient } from "@/lib/supabase";
 
 export type Section = { key: string; title: string; help?: string; labels?: Record<string, string>; long?: string[]; colors?: boolean; defaults?: Record<string, any> };
 
 const human = (k: string) => k.replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase());
 
-function ValueInput({ v, set, long, color }: { v: any; set: (x: any) => void; long?: boolean; color?: boolean }) {
+function ValueInput({ v, set, long, color, media }: { v: any; set: (x: any) => void; long?: boolean; color?: boolean; media?: "image" | "video" }) {
+  if (media) return <MediaInput value={v || null} onChange={(x) => set(x ?? "")} kind={media} />;
   if (typeof v === "boolean") return <input type="checkbox" checked={v} onChange={(e) => set(e.target.checked)} style={{ width: 22, height: 22 }} />;
   if (typeof v === "number") return <input type="number" step="any" value={v} onChange={(e) => set(Number(e.target.value))} />;
   if (Array.isArray(v) && v.every((x) => typeof x === "string")) return <textarea value={v.join("\n")} onChange={(e) => set(e.target.value.split("\n"))} placeholder="One per line" />;
@@ -54,7 +56,7 @@ export function SettingsEditor({ sections, title }: { sections: Section[]; title
                   {Object.keys(obj).map((k) => (
                     <label key={k} className={`field ${s.long?.includes(k) ? "wide" : ""}`}>
                       {s.labels?.[k] ?? human(k)}
-                      <ValueInput v={obj[k]} long={s.long?.includes(k)} color={s.colors} set={(x) => setVals({ ...vals, [s.key]: { ...obj, [k]: x } })} />
+                      <ValueInput v={obj[k]} long={s.long?.includes(k)} color={s.colors} media={k.endsWith("_video") ? "video" : k.endsWith("_image") ? "image" : undefined} set={(x) => setVals({ ...vals, [s.key]: { ...obj, [k]: x } })} />
                     </label>
                   ))}
                 </div>

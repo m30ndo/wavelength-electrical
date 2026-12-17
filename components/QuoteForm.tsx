@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { browserClient, hasSupabase } from "@/lib/supabase";
 import { NEEDS } from "@/lib/photos";
 
@@ -9,6 +9,12 @@ export function QuoteForm({ phone }: { phone: string }) {
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => setF({ ...f, [k]: e.target.value });
   const tel = `tel:${phone.replace(/\s/g, "")}`;
+  // The hero "what do you need?" bar pre-fills the dropdown.
+  useEffect(() => {
+    const on = (e: Event) => { const need = (e as CustomEvent<string>).detail; if (need) setF((x) => ({ ...x, need })); };
+    window.addEventListener("wl:need", on);
+    return () => window.removeEventListener("wl:need", on);
+  }, []);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();

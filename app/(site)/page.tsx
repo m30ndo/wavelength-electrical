@@ -6,6 +6,11 @@ import { AccreditationBadges } from "@/components/SocialIcons";
 import { VideoRail } from "@/components/home/VideoRail";
 import { EnterItem, Entrance, Reveal, Stagger, StaggerItem, Swoosh } from "@/components/motion/Reveal";
 import { photoFor, priceFor } from "@/lib/photos";
+import { HeroMedia } from "@/components/x/HeroMedia";
+import { NeedBar } from "@/components/x/NeedBar";
+import { Odometer } from "@/components/x/Odometer";
+
+const BRANDS = ["SolarEdge", "Tesla Powerwall", "Sigenergy", "DMEGC", "myenergi", "Hypervolt", "Ohme"];
 
 export const metadata = { alternates: { canonical: "/" }, openGraph: { url: "/" } };
 
@@ -33,33 +38,30 @@ export default async function Home() {
 
   return (
     <>
-      {/* ---------- Hero ---------- */}
-      <section className="x-hero">
-        <svg className="x-rings" viewBox="0 0 600 600" aria-hidden="true">
-          <circle cx="300" cy="300" r="140" /><circle cx="300" cy="300" r="210" /><circle cx="300" cy="300" r="290" />
-        </svg>
-        <div className="wrap x-hero-grid">
-          <Entrance className="x-hero-copy">
-            <EnterItem><span className="x-pill"><i /> Trusted local installers · Lancing</span></EnterItem>
-            <EnterItem>
+      {/* ---------- Hero: background video, split headline, need bar ---------- */}
+      <section className="xv-hero">
+        <HeroMedia video={h.hero_video || undefined} poster={h.hero_image || "/photos/van.jpg"} />
+        <div className="wrap xv-hero-in">
+          <Entrance className="xv-split">
+            <EnterItem className="xv-h1">
+              <span className="x-pill"><i /> Trusted local installers · Lancing</span>
               <h1>{before}{hl && <span className="x-hl">{hl}<Swoosh /></span>}{after}</h1>
             </EnterItem>
-            <EnterItem><p className="x-lead">{h.subtitle}</p></EnterItem>
-            <EnterItem className="x-btns">
-              <a href="#quote" className="btn x-btn x-btn-volt"><span>Get a free quote</span><b aria-hidden="true">→</b></a>
-              <a href={tel} className="btn x-btn x-btn-glass"><Icon name="phone" size={22} variant="inverse" /><span>{phone}</span></a>
-            </EnterItem>
-            <EnterItem className="x-trust">
-              <span className="x-google"><b>{settings.google_rating.label}</b><span className="x-stars" aria-hidden="true">★★★★★</span><small>{settings.google_rating.count} Google reviews</small></span>
-              <AccreditationBadges />
+            <EnterItem className="xv-side">
+              <p className="x-lead">{h.subtitle}</p>
+              <div className="x-btns">
+                <a href="#quote" className="btn x-btn x-btn-volt"><span>Get a free quote</span><b aria-hidden="true">→</b></a>
+                <a href={tel} className="btn x-btn x-btn-glass"><Icon name="phone" size={22} variant="inverse" /><span>{phone}</span></a>
+              </div>
             </EnterItem>
           </Entrance>
-
-          <Entrance className="x-hero-photos">
-            <EnterItem from="right" className="x-ph x-ph-main"><img src={h.hero_image || "/photos/van.jpg"} alt="The Wavelength Electrical van out on a job" /></EnterItem>
-            <EnterItem from="right" className="x-ph x-ph-side"><img src="/photos/roof.jpg" alt="One of our engineers on a roof" /></EnterItem>
-            <EnterItem from="pop" className="x-sticker">Spot our van<br />around Lancing</EnterItem>
-            <EnterItem from="pop" className="x-float"><Icon name="shield" size={34} variant="volt" /><span><b>Our own engineers</b><small>No subcontractors, ever</small></span></EnterItem>
+          <Entrance className="xv-below">
+            <EnterItem><NeedBar /></EnterItem>
+            <EnterItem className="xv-trust">
+              <span className="x-google"><b>{settings.google_rating.label}</b><span className="x-stars" aria-hidden="true">★★★★★</span><small>{settings.google_rating.count} Google reviews</small></span>
+              <span className="xv-chip"><Icon name="shield" size={30} variant="volt" /><span><b>Our own engineers</b><small>No subcontractors, ever</small></span></span>
+              <AccreditationBadges />
+            </EnterItem>
           </Entrance>
         </div>
         <svg className="x-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
@@ -118,6 +120,18 @@ export default async function Home() {
         </div>
       </section>
 
+      {/* ---------- Brands marquee ---------- */}
+      <section className="xm" aria-label="Brands we fit">
+        <p className="xm-label">Kit we trust and fit</p>
+        <div className="xm-track">
+          {[0, 1].map((k) => (
+            <ul key={k} aria-hidden={k === 1}>
+              {BRANDS.map((b) => <li key={b}><Icon name="wave" size={22} variant="bare" />{b}</li>)}
+            </ul>
+          ))}
+        </div>
+      </section>
+
       {/* ---------- Local band ---------- */}
       <section className="x-local">
         <div className="wrap x-local-grid">
@@ -136,6 +150,35 @@ export default async function Home() {
             {["/photos/talk.jpg", "/photos/garage.jpg", "/photos/van-side.jpg"].map((src) => (
               <StaggerItem key={src} className="x-lp"><img src={src} alt="" loading="lazy" /></StaggerItem>
             ))}
+          </Stagger>
+        </div>
+      </section>
+
+      {/* ---------- Numbers ---------- */}
+      <section className="band xs">
+        <div className="wrap">
+          <Stagger className="xs-grid">
+            <StaggerItem className="xs-card xs-volt">
+              <span className="xs-k">Google rating</span>
+              <span className="xs-n"><Odometer to={settings.google_rating.count} /></span>
+              <span className="xs-d">reviews, rated <b>{settings.google_rating.label}</b></span>
+              <svg className="xs-dots" viewBox="0 0 200 120" aria-hidden="true">{Array.from({ length: 60 }, (_, i) => <circle key={i} cx={10 + (i % 12) * 16} cy={12 + Math.floor(i / 12) * 22} r="5" />)}</svg>
+            </StaggerItem>
+            <StaggerItem className="xs-card">
+              <span className="xs-k">In-house</span>
+              <span className="xs-n"><Odometer to={100} suffix="%" /></span>
+              <span className="xs-d">of jobs fitted by our own engineers</span>
+            </StaggerItem>
+            <StaggerItem className="xs-card">
+              <span className="xs-k">Approved</span>
+              <span className="xs-n"><Odometer to={3} /></span>
+              <span className="xs-d">schemes: MCS, NAPIT and RECC</span>
+            </StaggerItem>
+            <StaggerItem className="xs-card xs-royal">
+              <span className="xs-k">Local</span>
+              <span className="xs-n"><Odometer to={Math.max(towns.length, 1)} />+</span>
+              <span className="xs-d">Sussex towns covered from Lancing</span>
+            </StaggerItem>
           </Stagger>
         </div>
       </section>
@@ -162,24 +205,27 @@ export default async function Home() {
         </section>
       )}
 
-      {/* ---------- How it works ---------- */}
-      <section className="band x-how">
+      {/* ---------- How it works: cards that pin and stack ---------- */}
+      <section className="xk">
         <div className="wrap">
-          <Reveal className="x-head x-center"><span className="x-kicker">Simple as 1, 2, 3</span><h2>How it works</h2></Reveal>
-          <Stagger className="x-steps">
+          <Reveal className="x-head x-center"><span className="x-kicker on-dark">Simple as 1, 2, 3</span><h2>How it works</h2></Reveal>
+          <div className="xk-stack">
             {[
-              ["phone", "Tell us what you need", "Use the short form below or give us a call."],
-              ["home", "Free home visit", "We take a look and give you a fixed, itemised price."],
-              ["solar", "We fit it", "Our own team, tidy work, all the paperwork done."],
-            ].map(([i, t, d], n) => (
-              <StaggerItem key={t} className="x-step">
-                <span className="x-step-n">{n + 1}</span>
-                <Icon name={i} size={64} variant={n === 1 ? "volt" : "dark"} />
-                <b>{t}</b>
-                <p>{d}</p>
-              </StaggerItem>
+              ["phone", "Tell us what you need", "Use the short form or give us a call. A real person from the team rings you back, usually the same working day.", "/photos/talk.jpg", "g-royal"],
+              ["home", "Free home visit", "We look at your roof, fuse board and energy use, then give you a fixed, itemised price. No pressure, no hard sell.", "/photos/roof.jpg", "g-bright"],
+              ["solar", "We fit it, tidy and on time", "Our own engineers install everything, register it and walk you through the app before we leave.", "/photos/drone.jpg", "g-volt"],
+            ].map(([i, t, d, img, g], n) => (
+              <article key={t} className={`xk-card ${g}`} style={{ top: `calc(110px + ${n * 26}px)` }}>
+                <div className="xk-copy">
+                  <span className="xk-n">0{n + 1}</span>
+                  <Icon name={i} size={64} variant={n === 2 ? "volt" : "dark"} />
+                  <h3>{t}</h3>
+                  <p>{d}</p>
+                </div>
+                <div className="xk-photo"><img src={img} alt="" loading="lazy" /></div>
+              </article>
             ))}
-          </Stagger>
+          </div>
         </div>
       </section>
 

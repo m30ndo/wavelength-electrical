@@ -3,6 +3,7 @@ import { Footer } from "@/components/Footer";
 import { getServices, getSettings, getTowns } from "@/lib/data";
 import { QuoteSection } from "@/components/QuoteSection";
 import { MotionRoot } from "@/components/motion/Reveal";
+import { FloatDock, ScrollProgress } from "@/components/x/Chrome";
 import { Doors, DOORS_BOOT } from "@/components/motion/Doors";
 import { JsonLd, businessLd } from "@/lib/seo";
 
@@ -29,8 +30,10 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <Doors />
       <a href="#main" className="sr-only">Skip to content</a>
       <Header phone={settings.company.phone} rating={settings.google_rating} nav={nav} />
+      <ScrollProgress />
       <main id="main"><MotionRoot>{children}</MotionRoot></main>
       <QuoteSection phone={settings.company.phone} rating={settings.google_rating} />
+      <FloatDock phone={settings.company.phone} links={nav.slice(0, 4).map(({ href, label }) => ({ href, label }))} />
       <Footer settings={settings} services={services} towns={towns} />
       <JsonLd data={businessLd(settings, services, towns)} />
     </>

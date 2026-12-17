@@ -3,7 +3,7 @@ import { SettingsEditor, type Section } from "@/components/hub/SettingsEditor";
 
 const SECTIONS: Section[] = [
   { key: "company", title: "Company details", help: "Shown in the header, footer, quotes and invoices.", long: ["address", "areas"] },
-  { key: "home", title: "Homepage hero", help: "The highlight is the word or phrase from the title shown in green. Hero image is the big photo on the right (a /photos/... path or a full image link).", long: ["subtitle", "title"], labels: { hero_image: "Hero image" }, defaults: { hero_image: "/photos/van.jpg" } },
+  { key: "home", title: "Homepage hero", help: "The highlight is the word or phrase from the title drawn in yellow with a swoosh. Hero video plays silently behind the homepage hero (MP4, landscape, 10 to 20 seconds, ideally under 8 MB); the hero image is shown while it loads and on phones set to save data.", long: ["subtitle", "title"], labels: { hero_image: "Hero image (poster)", hero_video: "Hero background video" }, defaults: { hero_image: "/photos/van.jpg", hero_video: "" } },
   { key: "price_guide", title: "Price guides", help: "Shown on the homepage and on each service page. For each service: from (e.g. £5,500), range (e.g. £5,500 to £8,000) and typical (what the price is for). Clear 'from' to hide a service's price.", long: ["note"] },
   { key: "about", title: "About page", help: "The story supports ## headings and **bold**. Video can be a YouTube or Instagram link.", long: ["title", "lead", "story", "values", "video_url"] },
   { key: "trust", title: "Trust tiles (homepage)", help: "Icon names: shield, star, team, pin, solar, battery, ev." },
